@@ -466,13 +466,9 @@
           </div>
           <div class="flex flex-wrap gap-2">
             <select id="cards-filter-class" onchange="renderStudentCardsTab()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold"></select>
-            <button type="button" onclick="downloadStudentExcelTemplate()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-extrabold text-xs border border-emerald-200">
-              Format Excel Siswa (Per Kolom)
+            <button type="button" onclick="openStudentExcelModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm">
+              Import Excel Siswa
             </button>
-            <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs cursor-pointer">
-              Import Siswa Massal (.xlsx)
-              <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleImportStudentsExcel(event)" />
-            </label>
             <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs">
               Cetak Kartu Peserta
             </button>
@@ -591,13 +587,9 @@
               <button type="button" onclick="openAdminStudentModal()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black text-xs shadow-sm">
                 + Tambah Siswa
               </button>
-              <button type="button" onclick="downloadStudentExcelTemplate()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-extrabold text-xs border border-emerald-200">
-                Download Format Excel (Per Kolom)
+              <button type="button" onclick="openStudentExcelModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm">
+                Import Excel Siswa
               </button>
-              <label class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs cursor-pointer">
-                Import Siswa Massal (.xlsx)
-                <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleImportStudentsExcel(event)" />
-              </label>
             </div>
           </div>
 
@@ -1041,6 +1033,51 @@
       <div class="flex gap-2">
         <button type="button" onclick="closeModal('modal-admin-delete-student')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
         <button type="button" onclick="confirmDeleteAdminStudent()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 16: Format & Import Excel Data Siswa (Gabungan) -->
+  <div id="modal-student-excel" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-xl text-xs font-bold">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-black text-slate-900">Import Excel Data Siswa</h3>
+          <p class="text-xs text-slate-500 font-semibold">Unduh format Excel resmi lalu unggah kembali untuk menambahkan atau memperbarui data siswa secara massal.</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-student-excel')" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-black">✕</button>
+      </div>
+
+      <!-- Langkah 1: Unduh Format -->
+      <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black text-emerald-900">Langkah 1: Unduh Format Excel</span>
+          <span class="px-2 py-0.5 rounded-lg bg-white text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">.xlsx</span>
+        </div>
+        <p class="text-[11px] text-emerald-800/90 font-semibold leading-relaxed">
+          Kolom yang tersedia: <span class="font-black">NISN</span>, <span class="font-black">Nama_Lengkap</span>, <span class="font-black">Kelas</span>, <span class="font-black">Password</span>, dan <span class="font-black">Status</span> (Aktif/Nonaktif).
+        </p>
+        <button type="button" onclick="downloadStudentExcelTemplate()" class="w-full py-2.5 rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-800 border border-emerald-300 font-black text-xs transition">
+          Unduh Format Excel Siswa (.xlsx)
+        </button>
+      </div>
+
+      <!-- Langkah 2: Unggah File Excel -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <div class="text-xs font-black text-slate-800">Langkah 2: Pilih &amp; Unggah File Excel Data Siswa</div>
+        <label class="flex flex-col items-center justify-center gap-1.5 p-5 rounded-2xl border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-white cursor-pointer text-center transition">
+          <span class="text-xs font-black text-emerald-700">Klik untuk memilih file (.xlsx, .xls, .csv)</span>
+          <span id="student-excel-file-label" class="text-[11px] text-slate-500 font-semibold">Belum ada file dipilih</span>
+          <input id="student-excel-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="previewStudentExcelFile(event)" />
+        </label>
+        <div id="student-excel-preview" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-[11px] font-bold"></div>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('modal-student-excel')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Tutup</button>
+        <button id="btn-confirm-import-students" type="button" disabled onclick="confirmImportStudentExcel()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-black transition">
+          Import Data Siswa
+        </button>
       </div>
     </div>
   </div>
@@ -3595,6 +3632,27 @@
     }
 
     // --- TAB 6: KARTU PESERTA & IMPORT SISWA MASSAL ---
+    let pendingStudentExcelRows = [];
+
+    function openStudentExcelModal() {
+      pendingStudentExcelRows = [];
+      const fileInput = document.getElementById('student-excel-file-input');
+      const fileLabel = document.getElementById('student-excel-file-label');
+      const previewEl = document.getElementById('student-excel-preview');
+      const importBtn = document.getElementById('btn-confirm-import-students');
+      if (fileInput) fileInput.value = '';
+      if (fileLabel) fileLabel.textContent = 'Belum ada file dipilih';
+      if (previewEl) {
+        previewEl.textContent = '';
+        previewEl.classList.add('hidden');
+      }
+      if (importBtn) {
+        importBtn.disabled = true;
+        importBtn.textContent = 'Import Data Siswa';
+      }
+      openModal('modal-student-excel');
+    }
+
     function downloadStudentExcelTemplate() {
       if (!window.XLSX) return;
       const sampleRows = [
@@ -3616,59 +3674,117 @@
       XLSX.utils.book_append_sheet(wb, ws, 'Data_Siswa');
       XLSX.utils.book_append_sheet(wb, wsGuide, 'Petunjuk_Pengisian');
       XLSX.writeFile(wb, 'Template_Import_Siswa_Aplikasi_Ujian_SD_Kreasi.xlsx');
+      showToast('Format Excel data siswa berhasil diunduh.', 'success');
     }
 
-    function handleImportStudentsExcel(e) {
+    function previewStudentExcelFile(e) {
       const file = e.target.files?.[0];
-      if (!file || !window.XLSX) return;
+      const fileLabel = document.getElementById('student-excel-file-label');
+      const previewEl = document.getElementById('student-excel-preview');
+      const importBtn = document.getElementById('btn-confirm-import-students');
+
+      pendingStudentExcelRows = [];
+      if (!file || !window.XLSX) {
+        if (fileLabel) fileLabel.textContent = 'Belum ada file dipilih';
+        if (previewEl) previewEl.classList.add('hidden');
+        if (importBtn) importBtn.disabled = true;
+        return;
+      }
+
+      if (fileLabel) fileLabel.textContent = file.name;
+
       const reader = new FileReader();
-      reader.onload = async (evt) => {
-        const wb = XLSX.read(evt.target.result, { type: 'binary' });
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-        let importedCount = 0;
+      reader.onload = (evt) => {
+        try {
+          const wb = XLSX.read(evt.target.result, { type: 'binary' });
+          const rawRows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+          const parsed = rawRows
+            .map((r) => ({
+              nisn: String(r.NISN || r.nisn || '').trim(),
+              name: String(r.Nama_Lengkap || r.Nama || r.name || '').trim(),
+              cls: String(r.Kelas || r.class_name || '5A').trim(),
+              pass: String(r.Password || r.password || '123456').trim(),
+              active: String(r.Status || 'Aktif').toLowerCase() !== 'nonaktif'
+            }))
+            .filter((item) => item.nisn && item.name);
 
-        for (const r of rows) {
-          const nisn = String(r.NISN || r.nisn || '').trim();
-          const name = String(r.Nama_Lengkap || r.Nama || r.name || '').trim();
-          if (!nisn || !name) continue;
-          const cls = String(r.Kelas || r.class_name || '5A').trim();
-          const pass = String(r.Password || r.password || '123456').trim();
-          const active = String(r.Status || 'Aktif').toLowerCase() !== 'nonaktif';
+          pendingStudentExcelRows = parsed;
 
-          const existingIdx = state.users.findIndex((u) => u.role === 'siswa' && u.identifier === nisn);
-          const payload = {
-            role: 'siswa',
-            identifier: nisn,
-            password: pass,
-            name,
-            class_name: cls,
-            proctor_name: '',
-            is_active: active
-          };
-
-          if (existingIdx !== -1) {
-            state.users[existingIdx] = { ...state.users[existingIdx], ...payload };
-            if (isSupabaseMode && supabaseClient && state.users[existingIdx].id) {
-              await sbUpdateSafe('users', payload, 'id', state.users[existingIdx].id);
+          if (!parsed.length) {
+            if (previewEl) {
+              previewEl.textContent = 'Tidak ditemukan baris siswa valid. Pastikan kolom NISN dan Nama_Lengkap sudah terisi sesuai format.';
+              previewEl.classList.remove('hidden');
             }
-          } else {
-            const newUser = { id: Date.now() + importedCount, ...payload };
-            if (isSupabaseMode && supabaseClient) {
-              const { data } = await sbInsertSafe('users', payload, true);
-              if (data && data.id) newUser.id = data.id;
-            }
-            state.users.push(newUser);
+            if (importBtn) importBtn.disabled = true;
+            return;
           }
-          importedCount++;
-        }
 
-        persistLocalState();
-        renderStudentCardsTab();
-        renderAdminDashboard();
-        e.target.value = '';
-        showToast(`Berhasil mengimpor ${importedCount} data siswa!`, 'success');
+          const sampleNames = parsed
+            .slice(0, 3)
+            .map((item) => `${item.name} (${item.cls})`)
+            .join(', ');
+          if (previewEl) {
+            previewEl.textContent = `Terbaca ${parsed.length} data siswa siap diimpor: ${sampleNames}${parsed.length > 3 ? ', ...' : ''}`;
+            previewEl.classList.remove('hidden');
+          }
+          if (importBtn) {
+            importBtn.disabled = false;
+            importBtn.textContent = `Import ${parsed.length} Siswa`;
+          }
+        } catch (err) {
+          if (previewEl) {
+            previewEl.textContent = 'File gagal dibaca. Gunakan file Excel (.xlsx/.xls/.csv) sesuai format.';
+            previewEl.classList.remove('hidden');
+          }
+          if (importBtn) importBtn.disabled = true;
+        }
       };
       reader.readAsBinaryString(file);
+    }
+
+    async function confirmImportStudentExcel() {
+      if (!pendingStudentExcelRows.length) return;
+      const importBtn = document.getElementById('btn-confirm-import-students');
+      if (importBtn) {
+        importBtn.disabled = true;
+        importBtn.textContent = 'Mengimpor...';
+      }
+
+      let importedCount = 0;
+      for (const item of pendingStudentExcelRows) {
+        const existingIdx = state.users.findIndex((u) => u.role === 'siswa' && u.identifier === item.nisn);
+        const payload = {
+          role: 'siswa',
+          identifier: item.nisn,
+          password: item.pass,
+          name: item.name,
+          class_name: item.cls,
+          proctor_name: '',
+          is_active: item.active
+        };
+
+        if (existingIdx !== -1) {
+          state.users[existingIdx] = { ...state.users[existingIdx], ...payload };
+          if (isSupabaseMode && authToken && state.users[existingIdx].id) {
+            await sbUpdateSafe('users', payload, 'id', state.users[existingIdx].id);
+          }
+        } else {
+          const newUser = { id: Date.now() + importedCount, ...payload };
+          if (isSupabaseMode && authToken) {
+            const { data } = await sbInsertSafe('users', payload, true);
+            if (data && data.id) newUser.id = data.id;
+          }
+          state.users.push(newUser);
+        }
+        importedCount++;
+      }
+
+      pendingStudentExcelRows = [];
+      persistLocalState();
+      renderStudentCardsTab();
+      renderAdminDashboard();
+      closeModal('modal-student-excel');
+      showToast(`Berhasil mengimpor ${importedCount} data siswa!`, 'success');
     }
 
     function renderStudentCardsTab() {
