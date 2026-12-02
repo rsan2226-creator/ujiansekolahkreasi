@@ -580,14 +580,17 @@
           <div id="admin-teacher-list" class="overflow-x-auto"></div>
         </div>
 
-        <!-- Bulk Student Import Card -->
+        <!-- Bulk Student Import & Student Management Card -->
         <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-base font-black text-slate-900">Data Siswa &amp; Import Massal Excel</h3>
+              <h3 class="text-base font-black text-slate-900">Daftar Data Siswa &amp; Import Massal Excel</h3>
               <p id="admin-student-count-label" class="text-xs text-slate-500 font-semibold">Total siswa terdaftar: 0 siswa</p>
             </div>
             <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openAdminStudentModal()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black text-xs shadow-sm">
+                + Tambah Siswa
+              </button>
               <button type="button" onclick="downloadStudentExcelTemplate()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-extrabold text-xs border border-emerald-200">
                 Download Format Excel (Per Kolom)
               </button>
@@ -597,6 +600,15 @@
               </label>
             </div>
           </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input id="admin-student-search" type="text" oninput="renderAdminStudentList()" placeholder="Cari nama siswa atau NISN..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-200 focus:border-sky-500 outline-none text-xs font-bold" />
+            <select id="admin-student-filter-class" onchange="renderAdminStudentList()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white">
+              <option value="all">Semua Kelas</option>
+            </select>
+          </div>
+
+          <div id="admin-student-list" class="overflow-x-auto"></div>
         </div>
       </div>
 
@@ -983,6 +995,52 @@
       <div class="flex gap-2">
         <button type="button" onclick="closeModal('modal-admin-teacher')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold">Batal</button>
         <button type="button" onclick="saveAdminTeacherForm()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-black">Simpan Akun Guru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 14: Admin Tambah/Edit Siswa -->
+  <div id="modal-admin-student" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl text-xs font-bold">
+      <h3 id="modal-admin-student-title" class="text-lg font-black text-slate-900">Tambah Akun Siswa</h3>
+      <input id="adm-s-id" type="hidden" />
+      <div class="space-y-3">
+        <div>
+          <label class="block text-slate-700 mb-1">NISN / Username Login</label>
+          <input id="adm-s-identifier" type="text" placeholder="Contoh: 0012345680" class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+        </div>
+        <div>
+          <label class="block text-slate-700 mb-1">Nama Lengkap Siswa</label>
+          <input id="adm-s-name" type="text" placeholder="Contoh: Ahmad Fauzi" class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+        </div>
+        <div>
+          <label class="block text-slate-700 mb-1">Kelas</label>
+          <input id="adm-s-class" type="text" placeholder="Contoh: 5A" class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+        </div>
+        <div>
+          <label class="block text-slate-700 mb-1">Password</label>
+          <input id="adm-s-password" type="text" placeholder="Contoh: 123456" class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+        </div>
+        <label class="flex items-center gap-2 text-slate-700 pt-1">
+          <input id="adm-s-active" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-600" />
+          Akun siswa aktif (bisa login &amp; ikut ujian)
+        </label>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('modal-admin-student')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold">Batal</button>
+        <button type="button" onclick="saveAdminStudentForm()" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black">Simpan Data Siswa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 15: Konfirmasi Hapus Siswa -->
+  <div id="modal-admin-delete-student" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl text-center">
+      <h3 class="text-lg font-black text-rose-700">Hapus Data Siswa?</h3>
+      <p id="admin-delete-student-desc" class="text-xs text-slate-600 font-bold leading-relaxed"></p>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('modal-admin-delete-student')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
+        <button type="button" onclick="confirmDeleteAdminStudent()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm">Ya, Hapus</button>
       </div>
     </div>
   </div>
@@ -3910,6 +3968,8 @@
         </table>
       `;
 
+      renderAdminStudentList();
+
       // Populate Policy Tab
       const pol = { ...DEFAULT_EXAM_RULES, ...state.adminPolicy };
       document.getElementById('pol-randomize-q').checked = Boolean(pol.randomizeQuestions);
@@ -3923,6 +3983,241 @@
       document.getElementById('pol-min-submit-minutes').value = Number(pol.minSubmitMinutes || 0);
       document.getElementById('pol-max-violations').value = Number(pol.maxViolations ?? 3);
       document.getElementById('pol-allow-teacher-override').checked = pol.allowTeacherOverride !== false;
+    }
+
+    let pendingDeleteStudentId = null;
+
+    function renderAdminStudentList() {
+      const container = document.getElementById('admin-student-list');
+      const classSel = document.getElementById('admin-student-filter-class');
+      const searchInput = document.getElementById('admin-student-search');
+      if (!container) return;
+
+      const allStudents = state.users.filter((u) => u.role === 'siswa');
+      const countLabel = document.getElementById('admin-student-count-label');
+      if (countLabel) {
+        countLabel.textContent = `Total siswa terdaftar: ${allStudents.length} siswa`;
+      }
+
+      if (classSel) {
+        const classes = Array.from(new Set(allStudents.map((s) => s.class_name).filter(Boolean))).sort();
+        const prevClass = classSel.value || 'all';
+        classSel.innerHTML =
+          `<option value="all">Semua Kelas (${allStudents.length})</option>` +
+          classes.map((c) => `<option value="${escapeHtml(c)}">Kelas ${escapeHtml(c)}</option>`).join('');
+        if (prevClass === 'all' || classes.includes(prevClass)) {
+          classSel.value = prevClass;
+        }
+      }
+
+      const selectedClass = classSel ? classSel.value : 'all';
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+      const filtered = allStudents.filter((s) => {
+        const matchClass = selectedClass === 'all' || String(s.class_name || '') === selectedClass;
+        const matchQuery =
+          !query ||
+          String(s.name || '').toLowerCase().includes(query) ||
+          String(s.identifier || '').toLowerCase().includes(query) ||
+          String(s.class_name || '').toLowerCase().includes(query);
+        return matchClass && matchQuery;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="p-6 text-center text-xs font-bold text-slate-500 border-2 border-dashed border-slate-200 rounded-2xl">
+            ${allStudents.length ? 'Tidak ada siswa yang cocok dengan pencarian atau filter kelas.' : 'Belum ada data siswa. Klik "+ Tambah Siswa" atau impor dari file Excel.'}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 text-[11px] font-black text-slate-600 uppercase border-b border-slate-200">
+              <th class="py-2.5 px-3 w-10">No</th>
+              <th class="py-2.5 px-3">NISN / Username</th>
+              <th class="py-2.5 px-3">Nama Lengkap Siswa</th>
+              <th class="py-2.5 px-3">Kelas</th>
+              <th class="py-2.5 px-3">Status</th>
+              <th class="py-2.5 px-3">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered
+              .map(
+                (s, idx) => `
+                <tr class="border-b border-slate-100 text-xs font-bold hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3 text-slate-500">${idx + 1}</td>
+                  <td class="py-2.5 px-3 font-mono text-slate-700">${escapeHtml(s.identifier)}</td>
+                  <td class="py-2.5 px-3 font-black text-slate-900">${escapeHtml(s.name)}</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 font-extrabold">${escapeHtml(s.class_name || '-')}</span></td>
+                  <td class="py-2.5 px-3">
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${s.is_active !== false ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                      ${s.is_active !== false ? 'Aktif' : 'Nonaktif'}
+                    </span>
+                  </td>
+                  <td class="py-2.5 px-3">
+                    <div class="flex flex-wrap gap-1.5">
+                      <button type="button" onclick="openAdminStudentModal(${Number(s.id)})" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold text-[11px]">Edit</button>
+                      <button type="button" onclick="toggleAdminStudentActive(${Number(s.id)})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-[11px]">${s.is_active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                      <button type="button" onclick="openDeleteAdminStudentModal(${Number(s.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[11px]">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function openAdminStudentModal(editId = null) {
+      if (editId) {
+        const s = state.users.find((u) => u.role === 'siswa' && Number(u.id) === Number(editId));
+        if (!s) return;
+        document.getElementById('modal-admin-student-title').textContent = 'Edit Data Siswa';
+        document.getElementById('adm-s-id').value = s.id;
+        document.getElementById('adm-s-identifier').value = s.identifier;
+        document.getElementById('adm-s-name').value = s.name;
+        document.getElementById('adm-s-class').value = s.class_name || '';
+        document.getElementById('adm-s-password').value = '';
+        document.getElementById('adm-s-password').placeholder = 'Kosongkan jika password tidak diubah';
+        document.getElementById('adm-s-active').checked = s.is_active !== false;
+      } else {
+        document.getElementById('modal-admin-student-title').textContent = 'Tambah Akun Siswa Baru';
+        document.getElementById('adm-s-id').value = '';
+        document.getElementById('adm-s-identifier').value = '';
+        document.getElementById('adm-s-name').value = '';
+        document.getElementById('adm-s-class').value = '5A';
+        document.getElementById('adm-s-password').value = '123456';
+        document.getElementById('adm-s-password').placeholder = 'Contoh: 123456';
+        document.getElementById('adm-s-active').checked = true;
+      }
+      openModal('modal-admin-student');
+    }
+
+    async function saveAdminStudentForm() {
+      const editId = document.getElementById('adm-s-id').value;
+      const identifier = document.getElementById('adm-s-identifier').value.trim();
+      const name = document.getElementById('adm-s-name').value.trim();
+      const className = document.getElementById('adm-s-class').value.trim() || '5A';
+      const password = document.getElementById('adm-s-password').value.trim();
+      const isActive = document.getElementById('adm-s-active').checked;
+
+      if (!identifier || !name || (!editId && !password)) {
+        showToast('Lengkapi NISN, nama lengkap siswa, dan password!', 'warning');
+        return;
+      }
+
+      const duplicate = state.users.find(
+        (u) =>
+          String(u.identifier || '').toLowerCase() === identifier.toLowerCase() &&
+          (!editId || Number(u.id) !== Number(editId))
+      );
+      if (duplicate) {
+        showToast(`NISN / Username "${identifier}" sudah terdaftar.`, 'warning');
+        return;
+      }
+
+      const payload = {
+        role: 'siswa',
+        identifier,
+        name,
+        class_name: className,
+        proctor_name: '',
+        is_active: isActive
+      };
+      if (password) {
+        payload.password = password;
+      }
+
+      if (editId) {
+        const idx = state.users.findIndex((u) => Number(u.id) === Number(editId));
+        if (idx !== -1) {
+          if (isSupabaseMode && authToken) {
+            const { error } = await sbUpdateSafe('users', payload, 'id', Number(editId));
+            if (error) {
+              showToast(`Gagal memperbarui siswa: ${error.message}`, 'error');
+              return;
+            }
+          }
+          state.users[idx] = { ...state.users[idx], ...payload };
+        }
+        showToast(`Data siswa "${name}" berhasil diperbarui!`, 'success');
+      } else {
+        const newStudent = { id: Date.now(), ...payload };
+        if (isSupabaseMode && authToken) {
+          const { data, error } = await sbInsertSafe('users', payload, true);
+          if (error) {
+            showToast(`Gagal menambahkan siswa: ${error.message}`, 'error');
+            return;
+          }
+          if (data && data.id) newStudent.id = data.id;
+        }
+        state.users.push(newStudent);
+        showToast(`Siswa "${name}" berhasil ditambahkan!`, 'success');
+      }
+
+      persistLocalState();
+      closeModal('modal-admin-student');
+      renderAdminDashboard();
+    }
+
+    async function toggleAdminStudentActive(studentId) {
+      const s = state.users.find((u) => u.role === 'siswa' && Number(u.id) === Number(studentId));
+      if (!s) return;
+      const nextActive = s.is_active === false ? true : false;
+      if (isSupabaseMode && authToken && s.id) {
+        const { error } = await sbUpdateSafe('users', { is_active: nextActive }, 'id', s.id);
+        if (error) {
+          showToast(`Gagal mengubah status siswa: ${error.message}`, 'error');
+          return;
+        }
+      }
+      s.is_active = nextActive;
+      persistLocalState();
+      renderAdminStudentList();
+      showToast(
+        nextActive ? `Akun siswa "${s.name}" diaktifkan.` : `Akun siswa "${s.name}" dinonaktifkan.`,
+        nextActive ? 'success' : 'info'
+      );
+    }
+
+    function openDeleteAdminStudentModal(studentId) {
+      const s = state.users.find((u) => u.role === 'siswa' && Number(u.id) === Number(studentId));
+      if (!s) return;
+      pendingDeleteStudentId = s.id;
+      document.getElementById('admin-delete-student-desc').textContent =
+        `Siswa "${s.name}" (NISN: ${s.identifier}, Kelas ${s.class_name || '-'}) akan dihapus dari daftar akun peserta.`;
+      openModal('modal-admin-delete-student');
+    }
+
+    async function confirmDeleteAdminStudent() {
+      if (!pendingDeleteStudentId) return;
+      const target = state.users.find((u) => u.role === 'siswa' && Number(u.id) === Number(pendingDeleteStudentId));
+      if (!target) {
+        pendingDeleteStudentId = null;
+        closeModal('modal-admin-delete-student');
+        return;
+      }
+
+      if (isSupabaseMode && authToken && target.id) {
+        const { error } = await sbDeleteSafe('users', target.id);
+        if (error) {
+          showToast(`Gagal menghapus siswa: ${error.message}`, 'error');
+          return;
+        }
+      }
+
+      state.users = state.users.filter((u) => Number(u.id) !== Number(target.id));
+      pendingDeleteStudentId = null;
+      persistLocalState();
+      closeModal('modal-admin-delete-student');
+      renderAdminDashboard();
+      showToast(`Data siswa "${target.name}" berhasil dihapus.`, 'info');
     }
 
     function switchAdminTab(tabName) {
