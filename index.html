@@ -365,23 +365,23 @@
           <div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-3.5 space-y-3">
             <div class="px-2.5 pt-1 flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Menu Panel Guru</span>
-              <span class="text-[10px] font-extrabold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-lg">10 Menu</span>
+              <span class="text-[10px] font-extrabold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-lg">9 Menu</span>
             </div>
             <nav class="space-y-1">
               <button type="button" id="ttab-btn-bank" onclick="switchTeacherTab('bank')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black bg-sky-500 text-white shadow-sm text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-white/20 flex items-center justify-center text-[11px]">1</span>
+                <span class="w-5 h-5 rounded-lg bg-white/20 flex items-center justify-center text-[11px] shrink-0">1</span>
                 <span>Bank Soal</span>
               </button>
               <button type="button" id="ttab-btn-exams" onclick="switchTeacherTab('exams')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">2</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">2</span>
                 <span>Paket Ujian</span>
               </button>
               <button type="button" id="ttab-btn-monitor" onclick="switchTeacherTab('monitor')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">3</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">3</span>
                 <span>Live Monitoring</span>
               </button>
               <button type="button" id="ttab-btn-results" onclick="switchTeacherTab('results')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">4</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">4</span>
                 <span>Rekap Nilai</span>
               </button>
               <button type="button" id="ttab-btn-violations" onclick="switchTeacherTab('violations')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
@@ -390,35 +390,33 @@
                 <span id="teacher-violations-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shrink-0">0</span>
               </button>
               <button type="button" id="ttab-btn-cards" onclick="switchTeacherTab('cards')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">6</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">6</span>
                 <span>Kartu Peserta</span>
               </button>
               <button type="button" id="ttab-btn-essay" onclick="switchTeacherTab('essay')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">7</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">7</span>
                 <span>Koreksi Uraian</span>
               </button>
               <button type="button" id="ttab-btn-analysis" onclick="switchTeacherTab('analysis')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">8</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">8</span>
                 <span>Analisis Soal</span>
               </button>
               <button type="button" id="ttab-btn-supabase" onclick="switchTeacherTab('supabase')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition">
                 <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0">9</span>
-                <span>Tarik Data Supabase</span>
-              </button>
-              <button type="button" id="ttab-btn-push" onclick="switchTeacherTab('push')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-indigo-700 hover:bg-indigo-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] shrink-0">10</span>
-                <span>Kirim Data ke Supabase</span>
+                <span>Sinkronisasi Supabase</span>
               </button>
             </nav>
 
             <div class="pt-2.5 border-t border-slate-100 space-y-2">
-              <button type="button" onclick="pullDataFromSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm transition">
-                Tarik Data Sekarang
-              </button>
-              <button type="button" onclick="pushDataToSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-sm transition">
-                Kirim Data ke Supabase
-              </button>
-              <div id="teacher-sidebar-sync-time" class="text-[10px] text-center font-bold text-slate-400">Belum ditarik manual</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="pullDataFromSupabase('all')" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shadow-sm transition">
+                  Tarik Data
+                </button>
+                <button type="button" onclick="pushDataToSupabase('all')" class="py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[11px] shadow-sm transition">
+                  Kirim Data
+                </button>
+              </div>
+              <div id="teacher-sidebar-sync-time" class="text-[10px] text-center font-bold text-slate-400">Belum disinkronkan</div>
             </div>
           </div>
         </aside>
@@ -600,14 +598,9 @@
         <div id="item-analysis-container" class="space-y-4"></div>
       </div>
 
-      <!-- TAB 9: TARIK DATA SUPABASE (GURU) -->
+      <!-- TAB 9: SINKRONISASI SUPABASE (TARIK & KIRIM DATA) -->
       <div id="ttab-supabase" class="hidden ttab-panel bg-white rounded-3xl border border-emerald-100 p-5 sm:p-6 space-y-5">
         <div id="teacher-supabase-pull-container" class="space-y-5"></div>
-      </div>
-
-      <!-- TAB 10: KIRIM DATA KE SUPABASE (GURU) -->
-      <div id="ttab-push" class="hidden ttab-panel bg-white rounded-3xl border border-indigo-100 p-5 sm:p-6 space-y-5">
-        <div id="teacher-supabase-push-container" class="space-y-5"></div>
       </div>
         </div>
       </div>
@@ -619,16 +612,11 @@
         <div>
           <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-black">Administrator • Aplikasi Ujian SD Kreasi</span>
           <h2 class="text-2xl font-black mt-1">Dashboard Admin Sekolah</h2>
-          <p class="text-xs text-slate-300 font-semibold">Kelola kuota login guru kelas, akun guru &amp; siswa, live monitoring, kebijakan soal, tarik &amp; kirim data Supabase.</p>
+          <p class="text-xs text-slate-300 font-semibold">Kelola kuota login guru kelas, akun guru &amp; siswa, live monitoring, kebijakan soal, serta tarik &amp; kirim data Supabase.</p>
         </div>
-        <div class="flex flex-wrap gap-2 self-start md:self-auto">
-          <button type="button" onclick="pullDataFromSupabase('all')" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-sm transition">
-            Tarik Data Supabase
-          </button>
-          <button type="button" onclick="pushDataToSupabase('all')" class="px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs shadow-sm transition">
-            Kirim Data ke Supabase
-          </button>
-        </div>
+        <button type="button" onclick="switchAdminTab('supabase')" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-sm transition self-start md:self-auto">
+          Sinkronisasi Supabase
+        </button>
       </div>
 
       <!-- Mobile Sidebar Toggle (Admin) -->
@@ -649,7 +637,7 @@
           <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-3.5 space-y-3">
             <div class="px-2.5 pt-1 flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Menu Admin</span>
-              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">6 Menu</span>
+              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">5 Menu</span>
             </div>
             <nav class="space-y-1">
               <button type="button" id="atab-btn-monitor" onclick="switchAdminTab('monitor')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black bg-indigo-600 text-white shadow-sm text-left transition">
@@ -671,22 +659,20 @@
               </button>
               <button type="button" id="atab-btn-supabase" onclick="switchAdminTab('supabase')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition">
                 <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0">5</span>
-                <span>Tarik Data Supabase</span>
-              </button>
-              <button type="button" id="atab-btn-push" onclick="switchAdminTab('push')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-sky-700 hover:bg-sky-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-[11px] shrink-0">6</span>
-                <span>Kirim Data ke Supabase</span>
+                <span>Sinkronisasi Supabase</span>
               </button>
             </nav>
 
             <div class="pt-2.5 border-t border-slate-100 space-y-2">
-              <button type="button" onclick="pullDataFromSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm transition">
-                Tarik Data Sekarang
-              </button>
-              <button type="button" onclick="pushDataToSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-xs shadow-sm transition">
-                Kirim Data ke Supabase
-              </button>
-              <div id="admin-sidebar-sync-time" class="text-[10px] text-center font-bold text-slate-400">Belum ditarik manual</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="pullDataFromSupabase('all')" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shadow-sm transition">
+                  Tarik Data
+                </button>
+                <button type="button" onclick="pushDataToSupabase('all')" class="py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[11px] shadow-sm transition">
+                  Kirim Data
+                </button>
+              </div>
+              <div id="admin-sidebar-sync-time" class="text-[10px] text-center font-bold text-slate-400">Belum disinkronkan</div>
             </div>
           </div>
         </aside>
@@ -867,14 +853,9 @@
         <div id="admin-violation-logs-table" class="overflow-x-auto"></div>
       </div>
 
-      <!-- ADMIN TAB 5: TARIK DATA SUPABASE -->
+      <!-- ADMIN TAB 5: SINKRONISASI SUPABASE (TARIK & KIRIM DATA) -->
       <div id="atab-supabase" class="hidden atab-panel bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 space-y-5">
         <div id="admin-supabase-pull-container" class="space-y-5"></div>
-      </div>
-
-      <!-- ADMIN TAB 6: KIRIM DATA KE SUPABASE -->
-      <div id="atab-push" class="hidden atab-panel bg-white rounded-3xl border border-sky-200 p-5 sm:p-6 space-y-5">
-        <div id="admin-supabase-push-container" class="space-y-5"></div>
       </div>
         </div>
       </div>
@@ -2067,13 +2048,25 @@
     }
 
     function renderSupabasePullPanels() {
-      const syncText = state.lastSupabasePull
-        ? `Terakhir ditarik: ${state.lastSupabasePull}`
-        : 'Belum ditarik manual';
+      renderSupabaseSyncPanels();
+    }
+
+    function renderSupabasePushPanels() {
+      renderSupabaseSyncPanels();
+    }
+
+    function renderSupabaseSyncPanels() {
+      const pullText = state.lastSupabasePull ? `Tarik: ${state.lastSupabasePull}` : 'Belum ditarik';
+      const pushText = state.lastSupabasePush ? `Kirim: ${state.lastSupabasePush}` : 'Belum dikirim';
+      const sidebarText =
+        state.lastSupabasePull || state.lastSupabasePush
+          ? `${pullText} • ${pushText}`
+          : 'Belum disinkronkan';
+
       const tTime = document.getElementById('teacher-sidebar-sync-time');
       const aTime = document.getElementById('admin-sidebar-sync-time');
-      if (tTime) tTime.textContent = syncText;
-      if (aTime) aTime.textContent = syncText;
+      if (tTime) tTime.textContent = sidebarText;
+      if (aTime) aTime.textContent = sidebarText;
 
       const targets = [
         document.getElementById('teacher-supabase-pull-container'),
@@ -2082,29 +2075,34 @@
 
       if (!targets.length) return;
 
+      const isGuru = state.currentUser?.role === 'guru';
       const teachersCount = state.users.filter((u) => u.role === 'guru').length;
       const studentsCount = state.users.filter((u) => u.role === 'siswa').length;
       const pulling = state.isPullingSupabase;
+      const pushing = state.isPushingSupabase;
+      const busy = pulling || pushing;
 
       const tables = [
         {
           key: 'users',
-          title: 'Akun Guru & Siswa',
-          desc: `${teachersCount} Guru • ${studentsCount} Siswa`,
-          count: state.users.length,
+          title: isGuru ? 'Akun Siswa' : 'Akun Guru & Siswa',
+          desc: isGuru
+            ? `${studentsCount} Siswa (Guru kirim akun siswa)`
+            : `${teachersCount} Guru • ${studentsCount} Siswa`,
+          count: isGuru ? studentsCount : state.users.length,
           accent: 'bg-indigo-50 text-indigo-700 border-indigo-100'
         },
         {
           key: 'questions',
           title: 'Bank Soal',
-          desc: 'Seluruh butir soal PG & Uraian',
+          desc: 'Seluruh soal PG, Uraian & gambar soal',
           count: state.questions.length,
           accent: 'bg-sky-50 text-sky-700 border-sky-100'
         },
         {
           key: 'exams',
           title: 'Paket Ujian & Token',
-          desc: `${state.exams.filter((ex) => isExamPackageActive(ex)).length} Aktif`,
+          desc: `${state.exams.filter((ex) => isExamPackageActive(ex)).length} Paket Aktif`,
           count: state.exams.length,
           accent: 'bg-amber-50 text-amber-800 border-amber-100'
         },
@@ -2124,26 +2122,49 @@
         }
       ];
 
-      const historyHtml = state.supabasePullHistory.length
+      const combinedHistory = [
+        ...state.supabasePullHistory.map((h) => ({
+          action: 'Tarik',
+          time: h.time,
+          table: h.table,
+          detail: `${Number(h.count || 0)} baris ditarik`,
+          status: h.status
+        })),
+        ...state.supabasePushHistory.map((h) => ({
+          action: 'Kirim',
+          time: h.time,
+          table: h.table,
+          detail: `${Number(h.inserted || 0)} baru • ${Number(h.updated || 0)} diperbarui${Number(h.skipped || 0) > 0 ? ` • ${Number(h.skipped)} dilewati` : ''}`,
+          status: h.status
+        }))
+      ].slice(0, 12);
+
+      const historyHtml = combinedHistory.length
         ? `
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-slate-50 text-[11px] font-black text-slate-600 uppercase border-b border-slate-200">
                   <th class="py-2 px-3">Waktu</th>
-                  <th class="py-2 px-3">Sumber Tabel</th>
-                  <th class="py-2 px-3">Jumlah Data</th>
+                  <th class="py-2 px-3">Aksi</th>
+                  <th class="py-2 px-3">Tabel</th>
+                  <th class="py-2 px-3">Ringkasan</th>
                   <th class="py-2 px-3">Status</th>
                 </tr>
               </thead>
               <tbody>
-                ${state.supabasePullHistory
+                ${combinedHistory
                   .map(
                     (h) => `
                   <tr class="border-b border-slate-100 text-xs font-bold">
                     <td class="py-2 px-3 font-mono text-slate-600">${escapeHtml(h.time)}</td>
+                    <td class="py-2 px-3">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${
+                        h.action === 'Tarik' ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'
+                      }">${escapeHtml(h.action)}</span>
+                    </td>
                     <td class="py-2 px-3 text-slate-900">${escapeHtml(h.table)}</td>
-                    <td class="py-2 px-3 font-black text-slate-800">${Number(h.count)} baris</td>
+                    <td class="py-2 px-3 font-bold text-slate-700">${escapeHtml(h.detail)}</td>
                     <td class="py-2 px-3">
                       <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${
                         h.status === 'Berhasil' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
@@ -2157,24 +2178,29 @@
             </table>
           </div>
         `
-        : `<p class="text-xs font-bold text-slate-400">Belum ada riwayat penarikan data pada sesi ini. Klik tombol "Tarik Semua Data dari Supabase" di atas.</p>`;
+        : `<p class="text-xs font-bold text-slate-400">Belum ada riwayat tarik atau kirim data pada sesi ini. Gunakan tombol Tarik atau Kirim di atas.</p>`;
 
       const html = `
         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-lg font-black text-slate-900">Tarik Data Supabase</h3>
+              <h3 class="text-lg font-black text-slate-900">Sinkronisasi Data Supabase</h3>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${
                 isSupabaseMode ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
               }">${isSupabaseMode ? '● Terhubung ke Supabase' : '○ Mode Lokal'}</span>
             </div>
             <p class="text-xs text-slate-500 font-semibold mt-0.5">
-              Ambil data terbaru langsung dari database Supabase ke aplikasi (${escapeHtml(syncText)}).
+              Tarik data terbaru dari Supabase atau kirim data lokal aplikasi ke Supabase dalam satu menu (${escapeHtml(sidebarText)}).
             </p>
           </div>
-          <button type="button" ${pulling ? 'disabled' : ''} onclick="pullDataFromSupabase('all')" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white font-black text-xs shadow-sm transition">
-            ${pulling ? 'Menarik Data...' : 'Tarik Semua Data dari Supabase'}
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" ${busy ? 'disabled' : ''} onclick="pullDataFromSupabase('all')" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white font-black text-xs shadow-sm transition">
+              ${pulling ? 'Menarik Data...' : 'Tarik Semua Data'}
+            </button>
+            <button type="button" ${busy ? 'disabled' : ''} onclick="pushDataToSupabase('all')" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-black text-xs shadow-sm transition">
+              ${pushing ? 'Mengirim Data...' : 'Kirim Semua Data'}
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
@@ -2189,9 +2215,14 @@
                 </div>
                 <span class="px-2.5 py-1 rounded-xl bg-white text-slate-900 text-sm font-black shadow-sm">${t.count}</span>
               </div>
-              <button type="button" ${pulling ? 'disabled' : ''} onclick="pullDataFromSupabase('${t.key}')" class="w-full py-2 rounded-xl bg-white hover:bg-slate-50 disabled:opacity-50 text-slate-800 border border-slate-200 font-black text-xs transition">
-                ${pulling ? 'Memuat...' : `Tarik ${escapeHtml(t.title)}`}
-              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" ${busy ? 'disabled' : ''} onclick="pullDataFromSupabase('${t.key}')" class="py-2 px-2 rounded-xl bg-white hover:bg-emerald-50 disabled:opacity-50 text-emerald-700 border border-emerald-200 font-black text-xs transition">
+                  ${pulling ? 'Memuat...' : 'Tarik'}
+                </button>
+                <button type="button" ${busy ? 'disabled' : ''} onclick="pushDataToSupabase('${t.key}')" class="py-2 px-2 rounded-xl bg-white hover:bg-indigo-50 disabled:opacity-50 text-indigo-700 border border-indigo-200 font-black text-xs transition">
+                  ${pushing ? 'Mengirim...' : 'Kirim'}
+                </button>
+              </div>
             </div>
           `
             )
@@ -2199,7 +2230,7 @@
         </div>
 
         <div class="space-y-2.5 pt-2">
-          <h4 class="text-xs font-black uppercase tracking-wider text-slate-500">Riwayat Tarik Data Sesi Ini</h4>
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-500">Riwayat Tarik &amp; Kirim Data Sesi Ini</h4>
           ${historyHtml}
         </div>
       `;
@@ -2207,7 +2238,6 @@
       targets.forEach((el) => {
         el.innerHTML = html;
       });
-      renderSupabasePushPanels();
     }
 
     async function pushDataToSupabase(table = 'all', notify = true) {
@@ -2219,13 +2249,13 @@
 
       if (!isSupabaseMode) {
         if (notify) showToast('Supabase belum terhubung. Periksa konfigurasi server atau schema database.', 'warning');
-        renderSupabasePushPanels();
+        renderSupabaseSyncPanels();
         return;
       }
 
       if (!authToken) {
         if (notify) showToast('Sesi login cloud belum aktif. Silakan keluar lalu masuk kembali untuk mengirim data ke Supabase.', 'warning');
-        renderSupabasePushPanels();
+        renderSupabaseSyncPanels();
         return;
       }
 
@@ -2251,7 +2281,7 @@
       if (table === 'all' || table === 'violation_logs') dataPayload.violationLogs = state.violationLogs;
 
       state.isPushingSupabase = true;
-      renderSupabasePushPanels();
+      renderSupabaseSyncPanels();
 
       try {
         const res = await fetch('/api/db/push', {
@@ -2312,152 +2342,8 @@
         if (notify) showToast(err.message || 'Gagal mengirim data ke Supabase.', 'error');
       } finally {
         state.isPushingSupabase = false;
-        renderSupabasePushPanels();
+        renderSupabaseSyncPanels();
       }
-    }
-
-    function renderSupabasePushPanels() {
-      const pushText = state.lastSupabasePush
-        ? `Terakhir dikirim: ${state.lastSupabasePush}`
-        : 'Belum dikirim manual';
-
-      const targets = [
-        document.getElementById('teacher-supabase-push-container'),
-        document.getElementById('admin-supabase-push-container')
-      ].filter(Boolean);
-
-      if (!targets.length) return;
-
-      const isGuru = state.currentUser?.role === 'guru';
-      const teachersCount = state.users.filter((u) => u.role === 'guru').length;
-      const studentsCount = state.users.filter((u) => u.role === 'siswa').length;
-      const pushing = state.isPushingSupabase;
-
-      const tables = [
-        {
-          key: 'users',
-          title: isGuru ? 'Akun Siswa' : 'Akun Guru & Siswa',
-          desc: isGuru
-            ? `${studentsCount} Siswa (hak akses Guru hanya mengirim akun siswa)`
-            : `${teachersCount} Guru • ${studentsCount} Siswa`,
-          count: isGuru ? studentsCount : state.users.length,
-          accent: 'bg-indigo-50 text-indigo-700 border-indigo-100'
-        },
-        {
-          key: 'questions',
-          title: 'Bank Soal',
-          desc: 'Seluruh soal PG, Uraian & gambar soal',
-          count: state.questions.length,
-          accent: 'bg-sky-50 text-sky-700 border-sky-100'
-        },
-        {
-          key: 'exams',
-          title: 'Paket Ujian & Token',
-          desc: `${state.exams.filter((ex) => isExamPackageActive(ex)).length} Paket Aktif`,
-          count: state.exams.length,
-          accent: 'bg-amber-50 text-amber-800 border-amber-100'
-        },
-        {
-          key: 'exam_sessions',
-          title: 'Sesi & Nilai Ujian',
-          desc: `${state.sessions.filter((s) => s.status === 'submitted').length} Selesai`,
-          count: state.sessions.length,
-          accent: 'bg-emerald-50 text-emerald-700 border-emerald-100'
-        },
-        {
-          key: 'violation_logs',
-          title: 'Log Pelanggaran',
-          desc: 'Catatan anti-curang siswa',
-          count: state.violationLogs.length,
-          accent: 'bg-rose-50 text-rose-700 border-rose-100'
-        }
-      ];
-
-      const historyHtml = state.supabasePushHistory.length
-        ? `
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 text-[11px] font-black text-slate-600 uppercase border-b border-slate-200">
-                  <th class="py-2 px-3">Waktu</th>
-                  <th class="py-2 px-3">Tabel Tujuan</th>
-                  <th class="py-2 px-3">Baru / Diperbarui</th>
-                  <th class="py-2 px-3">Dilewati</th>
-                  <th class="py-2 px-3">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${state.supabasePushHistory
-                  .map(
-                    (h) => `
-                  <tr class="border-b border-slate-100 text-xs font-bold">
-                    <td class="py-2 px-3 font-mono text-slate-600">${escapeHtml(h.time)}</td>
-                    <td class="py-2 px-3 text-slate-900">${escapeHtml(h.table)}</td>
-                    <td class="py-2 px-3 font-black text-indigo-700">${Number(h.inserted)} baru • ${Number(h.updated)} diperbarui</td>
-                    <td class="py-2 px-3 text-slate-500">${Number(h.skipped)}</td>
-                    <td class="py-2 px-3">
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${
-                        h.status === 'Berhasil' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
-                      }">${escapeHtml(h.status)}</span>
-                    </td>
-                  </tr>
-                `
-                  )
-                  .join('')}
-              </tbody>
-            </table>
-          </div>
-        `
-        : `<p class="text-xs font-bold text-slate-400">Belum ada riwayat pengiriman data pada sesi ini. Klik tombol "Kirim Semua Data ke Supabase" di atas.</p>`;
-
-      const html = `
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-lg font-black text-slate-900">Kirim Data ke Supabase</h3>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${
-                isSupabaseMode ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
-              }">${isSupabaseMode ? '● Terhubung ke Supabase' : '○ Mode Lokal'}</span>
-            </div>
-            <p class="text-xs text-slate-500 font-semibold mt-0.5">
-              Unggah &amp; sinkronkan data lokal aplikasi ke database Supabase secara aman tanpa duplikasi (${escapeHtml(pushText)}).
-            </p>
-          </div>
-          <button type="button" ${pushing ? 'disabled' : ''} onclick="pushDataToSupabase('all')" class="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-black text-xs shadow-sm transition">
-            ${pushing ? 'Mengirim Data...' : 'Kirim Semua Data ke Supabase'}
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
-          ${tables
-            .map(
-              (t) => `
-            <div class="p-4 rounded-2xl border ${t.accent} flex flex-col justify-between gap-3">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="text-xs font-black text-slate-900">${escapeHtml(t.title)}</div>
-                  <div class="text-[11px] font-semibold text-slate-600 mt-0.5">${escapeHtml(t.desc)}</div>
-                </div>
-                <span class="px-2.5 py-1 rounded-xl bg-white text-slate-900 text-sm font-black shadow-sm">${t.count}</span>
-              </div>
-              <button type="button" ${pushing ? 'disabled' : ''} onclick="pushDataToSupabase('${t.key}')" class="w-full py-2 rounded-xl bg-white hover:bg-slate-50 disabled:opacity-50 text-indigo-800 border border-indigo-200 font-black text-xs transition">
-                ${pushing ? 'Mengirim...' : `Kirim ${escapeHtml(t.title)}`}
-              </button>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-
-        <div class="space-y-2.5 pt-2">
-          <h4 class="text-xs font-black uppercase tracking-wider text-slate-500">Riwayat Pengiriman Data Sesi Ini</h4>
-          ${historyHtml}
-        </div>
-      `;
-
-      targets.forEach((el) => {
-        el.innerHTML = html;
-      });
     }
 
     function toggleLeftSidebar(scope) {
@@ -3573,18 +3459,13 @@
       document.querySelectorAll('.ttab-panel').forEach((p) => p.classList.add('hidden'));
       document.querySelectorAll('.ttab-btn').forEach((b) => {
         const isSupabaseBtn = b.id === 'ttab-btn-supabase';
-        const isPushBtn = b.id === 'ttab-btn-push';
         b.className = isSupabaseBtn
           ? 'ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition'
-          : isPushBtn
-          ? 'ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-indigo-700 hover:bg-indigo-50 text-left transition'
           : 'ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition';
         const numBadge = b.querySelector('span');
         if (numBadge) {
           numBadge.className = isSupabaseBtn
             ? 'w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0'
-            : isPushBtn
-            ? 'w-5 h-5 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] shrink-0'
             : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0';
         }
       });
@@ -3592,8 +3473,7 @@
       const btn = document.getElementById(`ttab-btn-${tabName}`);
       if (panel) panel.classList.remove('hidden');
       if (btn) {
-        const activeBg =
-          tabName === 'supabase' ? 'bg-emerald-600' : tabName === 'push' ? 'bg-indigo-600' : 'bg-sky-500';
+        const activeBg = tabName === 'supabase' ? 'bg-emerald-600' : 'bg-sky-500';
         btn.className = `ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black ${activeBg} text-white shadow-sm text-left transition`;
         const numBadge = btn.querySelector('span');
         if (numBadge) {
@@ -3604,8 +3484,7 @@
         renderViolationsTab();
         if (isSupabaseMode && authToken) refreshViolationsFromCloud(false);
       }
-      if (tabName === 'supabase') renderSupabasePullPanels();
-      if (tabName === 'push') renderSupabasePushPanels();
+      if (tabName === 'supabase') renderSupabaseSyncPanels();
       const sidebar = document.getElementById('teacher-sidebar');
       if (sidebar && window.innerWidth < 1024) sidebar.classList.add('hidden');
     }
@@ -5876,26 +5755,20 @@
       document.querySelectorAll('.atab-panel').forEach((p) => p.classList.add('hidden'));
       document.querySelectorAll('.atab-btn').forEach((b) => {
         const isSupabaseBtn = b.id === 'atab-btn-supabase';
-        const isPushBtn = b.id === 'atab-btn-push';
         b.className = isSupabaseBtn
           ? 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition'
-          : isPushBtn
-          ? 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-sky-700 hover:bg-sky-50 text-left transition'
           : 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition';
         const numBadge = b.querySelector('span');
         if (numBadge) {
           numBadge.className = isSupabaseBtn
             ? 'w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0'
-            : isPushBtn
-            ? 'w-5 h-5 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-[11px] shrink-0'
             : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0';
         }
       });
       document.getElementById(`atab-${tabName}`)?.classList.remove('hidden');
       const btn = document.getElementById(`atab-btn-${tabName}`);
       if (btn) {
-        const activeBg =
-          tabName === 'supabase' ? 'bg-emerald-600' : tabName === 'push' ? 'bg-sky-600' : 'bg-indigo-600';
+        const activeBg = tabName === 'supabase' ? 'bg-emerald-600' : 'bg-indigo-600';
         btn.className = `atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black ${activeBg} text-white shadow-sm text-left transition`;
         const numBadge = btn.querySelector('span');
         if (numBadge) {
@@ -5906,8 +5779,7 @@
         renderViolationsTab();
         if (isSupabaseMode && authToken) refreshViolationsFromCloud(false);
       }
-      if (tabName === 'supabase') renderSupabasePullPanels();
-      if (tabName === 'push') renderSupabasePushPanels();
+      if (tabName === 'supabase') renderSupabaseSyncPanels();
       const sidebar = document.getElementById('admin-sidebar');
       if (sidebar && window.innerWidth < 1024) sidebar.classList.add('hidden');
     }
