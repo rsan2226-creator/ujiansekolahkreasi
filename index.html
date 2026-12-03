@@ -637,7 +637,7 @@
           <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-3.5 space-y-3">
             <div class="px-2.5 pt-1 flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Menu Admin</span>
-              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">5 Menu</span>
+              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">6 Menu</span>
             </div>
             <nav class="space-y-1">
               <button type="button" id="atab-btn-monitor" onclick="switchAdminTab('monitor')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black bg-indigo-600 text-white shadow-sm text-left transition">
@@ -648,17 +648,22 @@
                 <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">2</span>
                 <span>Kelola Guru, Siswa &amp; Kuota</span>
               </button>
+              <button type="button" id="atab-btn-manage-teachers" onclick="switchAdminTab('manage-teachers')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-rose-700 hover:bg-rose-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-[11px] shrink-0">3</span>
+                <span class="flex-1 truncate">Hapus &amp; Tambah Guru</span>
+                <span id="admin-teachers-count-badge" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black shrink-0">0</span>
+              </button>
               <button type="button" id="atab-btn-policy" onclick="switchAdminTab('policy')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">3</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">4</span>
                 <span>Kebijakan Pengerjaan Soal</span>
               </button>
               <button type="button" id="atab-btn-violations" onclick="switchAdminTab('violations')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">4</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">5</span>
                 <span class="flex-1 truncate">Log Pelanggaran</span>
                 <span id="admin-violations-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shrink-0">0</span>
               </button>
               <button type="button" id="atab-btn-supabase" onclick="switchAdminTab('supabase')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0">5</span>
+                <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0">6</span>
                 <span>Sinkronisasi Supabase</span>
               </button>
             </nav>
@@ -728,11 +733,16 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-base font-black text-slate-900">Daftar Akun Guru Kelas &amp; Pengawas</h3>
-              <p class="text-xs text-slate-500 font-semibold">Tambah atau kelola akun guru untuk tiap rombongan belajar.</p>
+              <p class="text-xs text-slate-500 font-semibold">Tambah, ubah, atau hapus akun guru untuk tiap rombongan belajar.</p>
             </div>
-            <button type="button" onclick="openAdminTeacherModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs">
-              + Tambah Akun Guru
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openAdminTeacherModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs">
+                + Tambah Akun Guru
+              </button>
+              <button type="button" onclick="switchAdminTab('manage-teachers')" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-xs">
+                Menu Hapus &amp; Tambah Guru
+              </button>
+            </div>
           </div>
           <div id="admin-teacher-list" class="overflow-x-auto"></div>
         </div>
@@ -765,7 +775,102 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 3: KEBIJAKAN PENGERJAAN SOAL -->
+      <!-- ADMIN TAB 3: TAMBAH & HAPUS DATA GURU -->
+      <div id="atab-manage-teachers" class="hidden atab-panel space-y-5">
+        <!-- Ringkasan Data Guru -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-black text-slate-900">Manajemen Tambah &amp; Hapus Data Guru</h3>
+              <p class="text-xs text-slate-500 font-semibold">Tambahkan akun guru baru secara cepat atau hapus user guru satu per satu maupun secara massal.</p>
+            </div>
+            <button type="button" onclick="openAdminTeacherModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-sm transition">
+              + Tambah via Popup
+            </button>
+          </div>
+          <div id="admin-manage-teacher-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Form Cepat Tambah User Guru -->
+        <div class="bg-white rounded-3xl border border-indigo-200 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-black text-slate-900">Tambah User Guru Baru</h4>
+              <p class="text-xs text-slate-500 font-semibold">Isi data di bawah ini lalu klik simpan untuk langsung menambahkan user guru ke sistem dan Supabase.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-black">Input Cepat</span>
+          </div>
+          <form id="admin-quick-add-teacher-form" onsubmit="event.preventDefault(); saveQuickAdminTeacher();" class="space-y-3 text-xs font-bold">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-slate-700 mb-1">Username / NIP Login <span class="text-rose-500">*</span></label>
+                <input id="quick-t-identifier" type="text" placeholder="Contoh: guru04" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-slate-700 mb-1">Password Login <span class="text-rose-500">*</span></label>
+                <input id="quick-t-password" type="text" value="guru123" placeholder="Contoh: guru123" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-slate-700 mb-1">Nama Lengkap Guru <span class="text-rose-500">*</span></label>
+                <input id="quick-t-name" type="text" placeholder="Contoh: Ibu Dewi Lestari, S.Pd." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-slate-700 mb-1">Kelas Ampuan</label>
+                <input id="quick-t-class" type="text" placeholder="Contoh: 5A" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-slate-700 mb-1">Nama Pengawas Ujian</label>
+                <input id="quick-t-proctor" type="text" placeholder="Contoh: Bapak Agus Salim, S.Pd." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none" />
+              </div>
+              <div class="flex items-end pb-2">
+                <label class="flex items-center gap-2 text-slate-700 cursor-pointer">
+                  <input id="quick-t-active" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-600" />
+                  Akun guru langsung aktif
+                </label>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-sm transition">
+                + Tambah User Guru
+              </button>
+              <button type="button" onclick="resetQuickAdminTeacherForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs transition">
+                Reset Form
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Daftar & Hapus Data Guru -->
+        <div class="bg-white rounded-3xl border border-rose-200 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="text-base font-black text-slate-900">Daftar &amp; Hapus User Guru</h4>
+              <p id="admin-manage-teacher-count-label" class="text-xs text-slate-500 font-semibold">Total guru terdaftar: 0 guru</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-admin-delete-selected-teachers" onclick="openBulkDeleteAdminTeachersModal()" disabled class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-xs shadow-sm transition">
+                Hapus Terpilih (0)
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+            <input id="admin-manage-teacher-search" type="text" oninput="renderAdminTeacherManager()" placeholder="Cari nama guru, username/NIP, kelas, atau pengawas..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:border-rose-500 outline-none text-xs font-bold" />
+            <select id="admin-manage-teacher-filter-class" onchange="renderAdminTeacherManager()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white">
+              <option value="all">Semua Kelas</option>
+            </select>
+            <select id="admin-manage-teacher-filter-status" onchange="renderAdminTeacherManager()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white">
+              <option value="all">Semua Status</option>
+              <option value="active">Aktif</option>
+              <option value="inactive">Nonaktif</option>
+            </select>
+          </div>
+
+          <div id="admin-manage-teacher-table" class="overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 4: KEBIJAKAN PENGERJAAN SOAL -->
       <div id="atab-policy" class="hidden atab-panel bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-5">
         <div>
           <h3 class="text-lg font-black text-slate-900">Pengaturan Default Pengerjaan Soal (Kebijakan Sekolah)</h3>
@@ -1244,6 +1349,22 @@
       <div class="flex gap-2">
         <button type="button" onclick="closeModal('modal-admin-delete-student')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
         <button type="button" onclick="confirmDeleteAdminStudent()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 15B: Konfirmasi Hapus Data Guru (Satuan / Massal) -->
+  <div id="modal-admin-delete-teacher" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7h6m2 0H7m3-3h4a1 1 0 011 1v2H9V5a1 1 0 011-1z"/></svg>
+      </div>
+      <h3 id="admin-delete-teacher-title" class="text-lg font-black text-rose-700">Hapus Data Guru?</h3>
+      <p id="admin-delete-teacher-desc" class="text-xs text-slate-600 font-bold leading-relaxed"></p>
+      <div id="admin-delete-teacher-preview" class="hidden max-h-36 overflow-y-auto text-left bg-rose-50/70 border border-rose-200 rounded-2xl p-3 space-y-1 text-xs font-bold text-rose-900"></div>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('modal-admin-delete-teacher')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
+        <button type="button" id="btn-confirm-delete-teacher" onclick="confirmDeleteAdminTeachers()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm">Ya, Hapus Guru</button>
       </div>
     </div>
   </div>
@@ -5457,46 +5578,62 @@
       document.getElementById('admin-max-teachers').value = state.quotaSettings.maxTeachers;
       document.getElementById('admin-enforce-quota').checked = state.quotaSettings.enforce !== false;
       document.getElementById('admin-student-count-label').textContent = `Total siswa terdaftar: ${students.length} siswa`;
+      const teacherCountBadge = document.getElementById('admin-teachers-count-badge');
+      if (teacherCountBadge) {
+        teacherCountBadge.textContent = String(teachers.length);
+      }
 
       const tList = document.getElementById('admin-teacher-list');
-      tList.innerHTML = `
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-slate-50 text-[11px] font-black text-slate-600 uppercase border-b border-slate-200">
-              <th class="py-2.5 px-3">Username</th>
-              <th class="py-2.5 px-3">Nama Guru</th>
-              <th class="py-2.5 px-3">Kelas</th>
-              <th class="py-2.5 px-3">Pengawas</th>
-              <th class="py-2.5 px-3">Status</th>
-              <th class="py-2.5 px-3">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${teachers
-              .map(
-                (t) => `
-                <tr class="border-b border-slate-100 text-xs font-bold">
-                  <td class="py-2.5 px-3 font-mono">${escapeHtml(t.identifier)}</td>
-                  <td class="py-2.5 px-3 font-black text-slate-900">${escapeHtml(t.name)}</td>
-                  <td class="py-2.5 px-3">${escapeHtml(t.class_name || '-')}</td>
-                  <td class="py-2.5 px-3">${escapeHtml(t.proctor_name || '-')}</td>
-                  <td class="py-2.5 px-3">
-                    <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${t.is_active !== false ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
-                      ${t.is_active !== false ? 'Aktif' : 'Nonaktif'}
-                    </span>
-                  </td>
-                  <td class="py-2.5 px-3 flex gap-1.5">
-                    <button type="button" onclick="openAdminTeacherModal(${t.id})" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-extrabold text-[11px]">Edit</button>
-                    <button type="button" onclick="toggleAdminTeacherActive(${t.id})" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-[11px]">${t.is_active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>
-                  </td>
-                </tr>
-              `
-              )
-              .join('')}
-          </tbody>
-        </table>
-      `;
+      if (!teachers.length) {
+        tList.innerHTML = `
+          <div class="p-6 text-center text-xs font-bold text-slate-500 border-2 border-dashed border-slate-200 rounded-2xl">
+            Belum ada akun guru terdaftar. Klik "+ Tambah Akun Guru" untuk menambahkan user guru.
+          </div>
+        `;
+      } else {
+        tList.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-[11px] font-black text-slate-600 uppercase border-b border-slate-200">
+                <th class="py-2.5 px-3">Username</th>
+                <th class="py-2.5 px-3">Nama Guru</th>
+                <th class="py-2.5 px-3">Kelas</th>
+                <th class="py-2.5 px-3">Pengawas</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 px-3">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${teachers
+                .map(
+                  (t) => `
+                  <tr class="border-b border-slate-100 text-xs font-bold hover:bg-slate-50/70">
+                    <td class="py-2.5 px-3 font-mono">${escapeHtml(t.identifier)}</td>
+                    <td class="py-2.5 px-3 font-black text-slate-900">${escapeHtml(t.name)}</td>
+                    <td class="py-2.5 px-3">${escapeHtml(t.class_name || '-')}</td>
+                    <td class="py-2.5 px-3">${escapeHtml(t.proctor_name || '-')}</td>
+                    <td class="py-2.5 px-3">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${t.is_active !== false ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                        ${t.is_active !== false ? 'Aktif' : 'Nonaktif'}
+                      </span>
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="openAdminTeacherModal(${Number(t.id)})" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold text-[11px]">Edit</button>
+                        <button type="button" onclick="toggleAdminTeacherActive(${Number(t.id)})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-[11px]">${t.is_active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                        <button type="button" onclick="openDeleteAdminTeacherModal(${Number(t.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[11px]">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        `;
+      }
 
+      renderAdminTeacherManager();
       renderAdminStudentList();
 
       // Populate Policy Tab
@@ -5755,25 +5892,41 @@
       document.querySelectorAll('.atab-panel').forEach((p) => p.classList.add('hidden'));
       document.querySelectorAll('.atab-btn').forEach((b) => {
         const isSupabaseBtn = b.id === 'atab-btn-supabase';
-        b.className = isSupabaseBtn
-          ? 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition'
-          : 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition';
+        const isManageTeachersBtn = b.id === 'atab-btn-manage-teachers';
+        if (isSupabaseBtn) {
+          b.className = 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition';
+        } else if (isManageTeachersBtn) {
+          b.className = 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-rose-700 hover:bg-rose-50 text-left transition';
+        } else {
+          b.className = 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition';
+        }
         const numBadge = b.querySelector('span');
         if (numBadge) {
           numBadge.className = isSupabaseBtn
             ? 'w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0'
-            : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0';
+            : isManageTeachersBtn
+              ? 'w-5 h-5 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-[11px] shrink-0'
+              : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0';
         }
       });
+      const countBadge = document.getElementById('admin-teachers-count-badge');
+      if (countBadge) {
+        countBadge.className = tabName === 'manage-teachers'
+          ? 'px-2 py-0.5 rounded-full bg-white/25 text-white text-[10px] font-black shrink-0'
+          : 'px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black shrink-0';
+      }
       document.getElementById(`atab-${tabName}`)?.classList.remove('hidden');
       const btn = document.getElementById(`atab-btn-${tabName}`);
       if (btn) {
-        const activeBg = tabName === 'supabase' ? 'bg-emerald-600' : 'bg-indigo-600';
+        const activeBg = tabName === 'supabase' ? 'bg-emerald-600' : tabName === 'manage-teachers' ? 'bg-rose-600' : 'bg-indigo-600';
         btn.className = `atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black ${activeBg} text-white shadow-sm text-left transition`;
         const numBadge = btn.querySelector('span');
         if (numBadge) {
           numBadge.className = 'w-5 h-5 rounded-lg bg-white/20 text-white flex items-center justify-center text-[11px] shrink-0';
         }
+      }
+      if (tabName === 'manage-teachers') {
+        renderAdminTeacherManager();
       }
       if (tabName === 'violations') {
         renderViolationsTab();
@@ -5833,6 +5986,342 @@
       openModal('modal-admin-teacher');
     }
 
+    let selectedAdminTeacherIds = new Set();
+    let pendingDeleteTeacherIds = [];
+
+    function renderAdminTeacherManager() {
+      const summaryEl = document.getElementById('admin-manage-teacher-summary');
+      const tableEl = document.getElementById('admin-manage-teacher-table');
+      const classSel = document.getElementById('admin-manage-teacher-filter-class');
+      const statusSel = document.getElementById('admin-manage-teacher-filter-status');
+      const searchInput = document.getElementById('admin-manage-teacher-search');
+      const countLabel = document.getElementById('admin-manage-teacher-count-label');
+      const bulkDeleteBtn = document.getElementById('btn-admin-delete-selected-teachers');
+      if (!tableEl) return;
+
+      const allTeachers = state.users.filter((u) => u.role === 'guru');
+      const validIds = new Set(allTeachers.map((t) => Number(t.id)));
+      selectedAdminTeacherIds.forEach((id) => {
+        if (!validIds.has(Number(id))) selectedAdminTeacherIds.delete(id);
+      });
+
+      const activeCount = allTeachers.filter((t) => t.is_active !== false).length;
+      const inactiveCount = allTeachers.length - activeCount;
+      const loggedInCount = allTeachers.filter((t) => Boolean(t.active_session_id)).length;
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-100">
+            <div class="text-[11px] font-extrabold text-indigo-700">Total User Guru</div>
+            <div class="text-2xl font-black text-indigo-900 mt-0.5">${allTeachers.length}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <div class="text-[11px] font-extrabold text-emerald-700">Akun Aktif</div>
+            <div class="text-2xl font-black text-emerald-900 mt-0.5">${activeCount}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-100">
+            <div class="text-[11px] font-extrabold text-rose-700">Akun Nonaktif</div>
+            <div class="text-2xl font-black text-rose-900 mt-0.5">${inactiveCount}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-100">
+            <div class="text-[11px] font-extrabold text-sky-700">Sedang Login</div>
+            <div class="text-2xl font-black text-sky-900 mt-0.5">${loggedInCount}</div>
+          </div>
+        `;
+      }
+
+      if (countLabel) {
+        countLabel.textContent = `Total guru terdaftar: ${allTeachers.length} guru`;
+      }
+
+      if (classSel) {
+        const classes = Array.from(new Set(allTeachers.map((t) => t.class_name).filter(Boolean))).sort();
+        const prevClass = classSel.value || 'all';
+        classSel.innerHTML =
+          `<option value="all">Semua Kelas (${allTeachers.length})</option>` +
+          classes.map((c) => `<option value="${escapeHtml(c)}">Kelas ${escapeHtml(c)}</option>`).join('');
+        if (prevClass === 'all' || classes.includes(prevClass)) {
+          classSel.value = prevClass;
+        }
+      }
+
+      const selectedClass = classSel ? classSel.value : 'all';
+      const selectedStatus = statusSel ? statusSel.value : 'all';
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+      const filtered = allTeachers.filter((t) => {
+        const matchClass = selectedClass === 'all' || String(t.class_name || '') === selectedClass;
+        const isActive = t.is_active !== false;
+        const matchStatus =
+          selectedStatus === 'all' ||
+          (selectedStatus === 'active' && isActive) ||
+          (selectedStatus === 'inactive' && !isActive);
+        const matchQuery =
+          !query ||
+          String(t.name || '').toLowerCase().includes(query) ||
+          String(t.identifier || '').toLowerCase().includes(query) ||
+          String(t.class_name || '').toLowerCase().includes(query) ||
+          String(t.proctor_name || '').toLowerCase().includes(query);
+        return matchClass && matchStatus && matchQuery;
+      });
+
+      if (bulkDeleteBtn) {
+        const selCount = selectedAdminTeacherIds.size;
+        bulkDeleteBtn.disabled = selCount === 0;
+        bulkDeleteBtn.textContent = `Hapus Terpilih (${selCount})`;
+      }
+
+      if (!filtered.length) {
+        tableEl.innerHTML = `
+          <div class="p-6 text-center text-xs font-bold text-slate-500 border-2 border-dashed border-slate-200 rounded-2xl">
+            ${allTeachers.length ? 'Tidak ada data guru yang cocok dengan pencarian atau filter.' : 'Belum ada data guru. Gunakan form di atas untuk menambahkan user guru baru.'}
+          </div>
+        `;
+        return;
+      }
+
+      const allFilteredSelected = filtered.length > 0 && filtered.every((t) => selectedAdminTeacherIds.has(Number(t.id)));
+
+      tableEl.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 text-[11px] font-black text-slate-600 uppercase border-b border-slate-200">
+              <th class="py-2.5 px-3 w-10">
+                <input id="admin-teacher-select-all" type="checkbox" ${allFilteredSelected ? 'checked' : ''} onchange="toggleSelectAllAdminTeachers(this.checked)" class="w-4 h-4 rounded accent-rose-600 cursor-pointer" title="Pilih semua guru yang tampil" />
+              </th>
+              <th class="py-2.5 px-3 w-10">No</th>
+              <th class="py-2.5 px-3">Username / NIP</th>
+              <th class="py-2.5 px-3">Nama Lengkap Guru</th>
+              <th class="py-2.5 px-3">Kelas</th>
+              <th class="py-2.5 px-3">Pengawas</th>
+              <th class="py-2.5 px-3">Status</th>
+              <th class="py-2.5 px-3">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered
+              .map((t, idx) => {
+                const tid = Number(t.id);
+                const isChecked = selectedAdminTeacherIds.has(tid);
+                return `
+                  <tr class="border-b border-slate-100 text-xs font-bold ${isChecked ? 'bg-rose-50/50' : 'hover:bg-slate-50/70'}">
+                    <td class="py-2.5 px-3">
+                      <input type="checkbox" data-teacher-id="${tid}" ${isChecked ? 'checked' : ''} onchange="toggleSelectAdminTeacher(${tid}, this.checked)" class="admin-teacher-checkbox w-4 h-4 rounded accent-rose-600 cursor-pointer" />
+                    </td>
+                    <td class="py-2.5 px-3 text-slate-500">${idx + 1}</td>
+                    <td class="py-2.5 px-3 font-mono text-slate-700">${escapeHtml(t.identifier)}</td>
+                    <td class="py-2.5 px-3 font-black text-slate-900">${escapeHtml(t.name)}</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-extrabold">${escapeHtml(t.class_name || '-')}</span></td>
+                    <td class="py-2.5 px-3 text-slate-600">${escapeHtml(t.proctor_name || '-')}</td>
+                    <td class="py-2.5 px-3">
+                      <div class="flex flex-wrap items-center gap-1">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${t.is_active !== false ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                          ${t.is_active !== false ? 'Aktif' : 'Nonaktif'}
+                        </span>
+                        ${t.active_session_id ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-700">Online</span>' : ''}
+                      </div>
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="openAdminTeacherModal(${tid})" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold text-[11px]">Edit</button>
+                        <button type="button" onclick="toggleAdminTeacherActive(${tid})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-[11px]">${t.is_active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                        <button type="button" onclick="openDeleteAdminTeacherModal(${tid})" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[11px]">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              })
+              .join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function toggleSelectAdminTeacher(teacherId, checked) {
+      const idNum = Number(teacherId);
+      if (checked) {
+        selectedAdminTeacherIds.add(idNum);
+      } else {
+        selectedAdminTeacherIds.delete(idNum);
+      }
+      renderAdminTeacherManager();
+    }
+
+    function toggleSelectAllAdminTeachers(checked) {
+      document.querySelectorAll('.admin-teacher-checkbox').forEach((cb) => {
+        const idNum = Number(cb.getAttribute('data-teacher-id'));
+        if (!idNum) return;
+        if (checked) {
+          selectedAdminTeacherIds.add(idNum);
+        } else {
+          selectedAdminTeacherIds.delete(idNum);
+        }
+      });
+      renderAdminTeacherManager();
+    }
+
+    function resetQuickAdminTeacherForm() {
+      const form = document.getElementById('admin-quick-add-teacher-form');
+      if (form) form.reset();
+      const pwdEl = document.getElementById('quick-t-password');
+      if (pwdEl) pwdEl.value = 'guru123';
+      const actEl = document.getElementById('quick-t-active');
+      if (actEl) actEl.checked = true;
+    }
+
+    async function saveQuickAdminTeacher() {
+      const identifier = (document.getElementById('quick-t-identifier')?.value || '').trim();
+      const password = (document.getElementById('quick-t-password')?.value || '').trim();
+      const name = (document.getElementById('quick-t-name')?.value || '').trim();
+      const className = (document.getElementById('quick-t-class')?.value || '').trim() || '5A';
+      const proctorName = (document.getElementById('quick-t-proctor')?.value || '').trim();
+      const isActive = document.getElementById('quick-t-active')?.checked !== false;
+
+      if (!identifier || !password || !name) {
+        showToast('Lengkapi username/NIP, password, dan nama lengkap guru!', 'warning');
+        return;
+      }
+
+      const duplicate = state.users.find(
+        (u) => String(u.identifier || '').toLowerCase() === identifier.toLowerCase()
+      );
+      if (duplicate) {
+        showToast(`Username / NIP "${identifier}" sudah terdaftar.`, 'warning');
+        return;
+      }
+
+      const payload = {
+        role: 'guru',
+        identifier,
+        password,
+        name,
+        class_name: className,
+        proctor_name: proctorName,
+        is_active: isActive
+      };
+
+      const newTeacher = { id: Date.now(), ...payload };
+      if (isSupabaseMode && authToken) {
+        const { data, error } = await sbInsertSafe('users', payload, true);
+        if (error) {
+          showToast(`Gagal menambahkan user guru: ${error.message}`, 'error');
+          return;
+        }
+        if (data && data.id) newTeacher.id = data.id;
+      }
+
+      state.users.push(newTeacher);
+      setStoredJson(`cbt_sd_staff_${className.toLowerCase()}`, { teacherName: name, proctorName });
+      persistLocalState();
+      resetQuickAdminTeacherForm();
+      renderAdminDashboard();
+      showToast(`User guru "${name}" berhasil ditambahkan!`, 'success');
+    }
+
+    function openDeleteAdminTeacherModal(teacherId) {
+      const target = state.users.find((u) => u.role === 'guru' && Number(u.id) === Number(teacherId));
+      if (!target) return;
+      pendingDeleteTeacherIds = [Number(target.id)];
+      document.getElementById('admin-delete-teacher-title').textContent = 'Hapus Data Guru?';
+      document.getElementById('admin-delete-teacher-desc').textContent =
+        `Akun guru "${target.name}" (Username: ${target.identifier}, Kelas ${target.class_name || '-'}) akan dihapus secara permanen dari aplikasi dan database.`;
+      const previewEl = document.getElementById('admin-delete-teacher-preview');
+      if (previewEl) {
+        previewEl.classList.add('hidden');
+        previewEl.innerHTML = '';
+      }
+      openModal('modal-admin-delete-teacher');
+    }
+
+    function openBulkDeleteAdminTeachersModal() {
+      const targets = state.users.filter(
+        (u) => u.role === 'guru' && selectedAdminTeacherIds.has(Number(u.id))
+      );
+      if (!targets.length) {
+        showToast('Pilih minimal satu data guru terlebih dahulu.', 'warning');
+        return;
+      }
+      pendingDeleteTeacherIds = targets.map((t) => Number(t.id));
+      document.getElementById('admin-delete-teacher-title').textContent = `Hapus ${targets.length} Data Guru Terpilih?`;
+      document.getElementById('admin-delete-teacher-desc').textContent =
+        `Sebanyak ${targets.length} akun guru berikut akan dihapus secara permanen dan tidak bisa login lagi:`;
+      const previewEl = document.getElementById('admin-delete-teacher-preview');
+      if (previewEl) {
+        previewEl.innerHTML = targets
+          .map(
+            (t, i) =>
+              `<div class="flex items-center justify-between gap-2 py-0.5 border-b border-rose-100 last:border-b-0">
+                <span class="truncate">${i + 1}. ${escapeHtml(t.name)}</span>
+                <span class="font-mono text-[11px] text-rose-700 shrink-0">${escapeHtml(t.identifier)}</span>
+              </div>`
+          )
+          .join('');
+        previewEl.classList.remove('hidden');
+      }
+      openModal('modal-admin-delete-teacher');
+    }
+
+    async function confirmDeleteAdminTeachers() {
+      if (!pendingDeleteTeacherIds.length) {
+        closeModal('modal-admin-delete-teacher');
+        return;
+      }
+
+      const targets = state.users.filter(
+        (u) => u.role === 'guru' && pendingDeleteTeacherIds.includes(Number(u.id))
+      );
+      if (!targets.length) {
+        pendingDeleteTeacherIds = [];
+        closeModal('modal-admin-delete-teacher');
+        return;
+      }
+
+      const btn = document.getElementById('btn-confirm-delete-teacher');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Menghapus...';
+      }
+
+      const deletedIds = new Set();
+      const failedNames = [];
+
+      for (const target of targets) {
+        if (isSupabaseMode && authToken && target.id) {
+          const { error } = await sbDeleteSafe('users', target.id);
+          if (error) {
+            failedNames.push(`${target.name} (${error.message})`);
+            continue;
+          }
+        }
+        deletedIds.add(Number(target.id));
+        selectedAdminTeacherIds.delete(Number(target.id));
+      }
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Ya, Hapus Guru';
+      }
+
+      if (deletedIds.size > 0) {
+        state.users = state.users.filter((u) => !deletedIds.has(Number(u.id)));
+        persistLocalState();
+      }
+
+      pendingDeleteTeacherIds = [];
+      closeModal('modal-admin-delete-teacher');
+      renderAdminDashboard();
+
+      if (failedNames.length && deletedIds.size > 0) {
+        showToast(`${deletedIds.size} guru dihapus, ${failedNames.length} gagal dihapus.`, 'warning');
+      } else if (failedNames.length) {
+        showToast(`Gagal menghapus data guru: ${failedNames[0]}`, 'error');
+      } else if (deletedIds.size === 1) {
+        showToast(`Data guru "${targets[0].name}" berhasil dihapus.`, 'info');
+      } else {
+        showToast(`${deletedIds.size} data guru berhasil dihapus.`, 'info');
+      }
+    }
+
     async function saveAdminTeacherForm() {
       const editId = document.getElementById('adm-t-id').value;
       const identifier = document.getElementById('adm-t-identifier').value.trim();
@@ -5843,6 +6332,16 @@
 
       if (!identifier || !name || (!editId && !password)) {
         showToast('Lengkapi username, password, dan nama guru!', 'warning');
+        return;
+      }
+
+      const duplicate = state.users.find(
+        (u) =>
+          String(u.identifier || '').toLowerCase() === identifier.toLowerCase() &&
+          (!editId || Number(u.id) !== Number(editId))
+      );
+      if (duplicate) {
+        showToast(`Username / NIP "${identifier}" sudah terdaftar.`, 'warning');
         return;
       }
 
@@ -5861,15 +6360,24 @@
       if (editId) {
         const idx = state.users.findIndex((u) => Number(u.id) === Number(editId));
         if (idx !== -1) {
-          state.users[idx] = { ...state.users[idx], ...payload };
+          payload.is_active = state.users[idx].is_active !== false;
           if (isSupabaseMode && authToken) {
-            await sbUpdateSafe('users', payload, 'id', Number(editId));
+            const { error } = await sbUpdateSafe('users', payload, 'id', Number(editId));
+            if (error) {
+              showToast(`Gagal memperbarui akun guru: ${error.message}`, 'error');
+              return;
+            }
           }
+          state.users[idx] = { ...state.users[idx], ...payload };
         }
       } else {
         const newTeacher = { id: Date.now(), ...payload };
         if (isSupabaseMode && authToken) {
-          const { data } = await sbInsertSafe('users', payload, true);
+          const { data, error } = await sbInsertSafe('users', payload, true);
+          if (error) {
+            showToast(`Gagal menambahkan akun guru: ${error.message}`, 'error');
+            return;
+          }
           if (data && data.id) newTeacher.id = data.id;
         }
         state.users.push(newTeacher);
@@ -5879,18 +6387,27 @@
       persistLocalState();
       closeModal('modal-admin-teacher');
       renderAdminDashboard();
-      showToast('Akun guru kelas berhasil disimpan!', 'success');
+      showToast(editId ? `Akun guru "${name}" berhasil diperbarui!` : `Akun guru "${name}" berhasil ditambahkan!`, 'success');
     }
 
     async function toggleAdminTeacherActive(teacherId) {
-      const t = state.users.find((u) => Number(u.id) === Number(teacherId));
+      const t = state.users.find((u) => u.role === 'guru' && Number(u.id) === Number(teacherId));
       if (!t) return;
-      t.is_active = t.is_active === false ? true : false;
-      if (isSupabaseMode && supabaseClient && t.id) {
-        await sbUpdateSafe('users', { is_active: t.is_active }, 'id', t.id);
+      const nextActive = t.is_active === false ? true : false;
+      if (isSupabaseMode && authToken && t.id) {
+        const { error } = await sbUpdateSafe('users', { is_active: nextActive }, 'id', t.id);
+        if (error) {
+          showToast(`Gagal mengubah status guru: ${error.message}`, 'error');
+          return;
+        }
       }
+      t.is_active = nextActive;
       persistLocalState();
       renderAdminDashboard();
+      showToast(
+        nextActive ? `Akun guru "${t.name}" diaktifkan.` : `Akun guru "${t.name}" dinonaktifkan.`,
+        nextActive ? 'success' : 'info'
+      );
     }
 
     async function saveAdminExamPolicy(applyToAllExams = false) {
