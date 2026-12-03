@@ -215,7 +215,15 @@
             </div>
 
             <div id="q-image-container" class="hidden">
-              <img id="q-image-preview" src="" alt="Gambar Soal" class="max-h-64 rounded-2xl border border-slate-200 object-contain" />
+              <div class="inline-flex flex-col items-start gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 max-w-full">
+                <img id="q-image-preview" src="" alt="Gambar Soal" onclick="openCurrentExamQuestionImage()" title="Klik untuk memperbesar gambar" class="max-h-72 max-w-full rounded-xl border border-slate-200 bg-white object-contain cursor-zoom-in hover:opacity-95 transition" />
+                <div id="q-image-error" class="hidden px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                  Gambar soal gagal dimuat. Pastikan tautan gambar dapat diakses publik atau unggah ulang gambar.
+                </div>
+                <button id="btn-zoom-q-image" type="button" onclick="openCurrentExamQuestionImage()" class="px-3 py-1 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-extrabold transition">
+                  Perbesar Gambar
+                </button>
+              </div>
             </div>
 
             <div id="q-text-content" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed whitespace-pre-line"></div>
@@ -881,14 +889,30 @@
           <textarea id="q-form-text" rows="3" required placeholder="Tulis pertanyaan di sini..." class="w-full p-3 rounded-xl border border-slate-200 font-semibold"></textarea>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
-          <div>
-            <label class="block text-slate-700 mb-1">URL Gambar Soal (Opsional)</label>
-            <input id="q-form-image-url" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold" />
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block text-slate-700 mb-1">URL Gambar Soal (Opsional / Link Google Drive)</label>
+              <input id="q-form-image-url" type="text" oninput="updateQuestionFormImagePreview()" placeholder="https://... atau link bagikan Google Drive" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold" />
+            </div>
+            <div>
+              <label class="block text-slate-700 mb-1">Atau Unggah Gambar (PNG/JPG/WEBP/GIF)</label>
+              <input id="q-form-image-file" type="file" accept="image/*" onchange="handleUploadQuestionImage(event)" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-sky-100 file:text-sky-800 file:font-extrabold hover:file:bg-sky-200 cursor-pointer" />
+            </div>
           </div>
-          <div>
-            <label class="block text-slate-700 mb-1">Atau Unggah Gambar</label>
-            <input type="file" accept="image/*" onchange="handleUploadQuestionImage(event)" class="w-full text-xs" />
+          <div id="q-form-image-status" class="hidden text-[11px] font-bold text-sky-700"></div>
+          <div id="q-form-image-preview-box" class="hidden p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-black text-slate-700">Pratinjau Gambar Soal</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openQuestionFormImageLightbox()" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-extrabold">Perbesar</button>
+                <button type="button" onclick="clearQuestionFormImage()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-extrabold">Hapus Gambar</button>
+              </div>
+            </div>
+            <img id="q-form-image-preview-img" src="" alt="Pratinjau Gambar Soal" onclick="openQuestionFormImageLightbox()" class="max-h-48 max-w-full rounded-xl border border-slate-200 object-contain cursor-zoom-in bg-slate-50" />
+            <div id="q-form-image-preview-error" class="hidden p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold">
+              Gambar tidak dapat dimuat dari URL ini. Gunakan tautan gambar langsung (publik) atau unggah file gambar dari perangkat Anda.
+            </div>
           </div>
         </div>
 
@@ -927,8 +951,8 @@
   <div id="modal-paste-questions" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-xl">
       <h3 class="text-lg font-black text-slate-900">Paste Soal Teks Langsung</h3>
-      <p class="text-xs text-slate-500 font-semibold">Tempel soal dari Word/PDF/TXT (format bernomor 1. 2. 3. atau format tag MAPEL/SOAL/KUNCI).</p>
-      <textarea id="paste-questions-textarea" rows="9" placeholder="1. Hasil dari 25 + 15 adalah ...&#10;A. 30&#10;B. 35&#10;C. 40&#10;D. 45&#10;KUNCI: C" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-sky-500 outline-none text-xs font-mono"></textarea>
+      <p class="text-xs text-slate-500 font-semibold">Tempel soal dari Word/PDF/TXT (format bernomor 1. 2. 3. atau tag MAPEL/SOAL/GAMBAR/KUNCI).</p>
+      <textarea id="paste-questions-textarea" rows="9" placeholder="1. Hasil dari 25 + 15 adalah ...&#10;GAMBAR: https://contoh.com/gambar-soal.png&#10;A. 30&#10;B. 35&#10;C. 40&#10;D. 45&#10;KUNCI: C" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-sky-500 outline-none text-xs font-mono"></textarea>
       <div class="flex gap-2">
         <button type="button" onclick="closeModal('modal-paste-questions')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Batal</button>
         <button type="button" onclick="processPastedQuestions()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm">Import Soal Sekarang</button>
@@ -1199,6 +1223,19 @@
     </div>
   </div>
 
+  <!-- Modal 17: Perbesar Gambar Soal (Lightbox) -->
+  <div id="modal-image-lightbox" onclick="if (event.target === this) closeImageLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] p-4 sm:p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="image-lightbox-caption" class="text-sm sm:text-base font-black text-slate-900">Gambar Soal</h3>
+        <button type="button" onclick="closeImageLightbox()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs">Tutup ✕</button>
+      </div>
+      <div class="flex-1 overflow-auto flex items-center justify-center bg-slate-50 rounded-2xl border border-slate-200 p-3 min-h-[200px]">
+        <img id="image-lightbox-img" src="" alt="Gambar Soal Diperbesar" class="max-w-full max-h-[75vh] object-contain rounded-xl" />
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. BACKEND SUPABASE API STATE (CREDENTIALS KEPT SERVER-SIDE)
@@ -1438,6 +1475,195 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
+
+    const SAFE_QUESTION_IMAGE_DATA_RE = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i;
+
+    function normalizeQuestionImageUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return '';
+      if (SAFE_QUESTION_IMAGE_DATA_RE.test(trimmed)) return trimmed;
+
+      // Auto-convert Google Drive share links into directly displayable image URLs
+      const driveFileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      if (driveFileMatch && driveFileMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1200`;
+      }
+      const driveIdMatch = trimmed.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i);
+      if (driveIdMatch && driveIdMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveIdMatch[1]}&sz=w1200`;
+      }
+
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+          return parsed.href;
+        }
+      } catch (_err) {
+        return '';
+      }
+      return '';
+    }
+
+    function compressImageToDataUrl(source, maxWidth = 1280, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const handleDataUrl = (rawDataUrl, mimeHint = '') => {
+          // Keep small GIFs intact to preserve animation
+          if (/^data:image\/gif;base64,/i.test(rawDataUrl) && rawDataUrl.length < 1800000) {
+            resolve(rawDataUrl);
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            try {
+              let targetW = img.naturalWidth || img.width;
+              let targetH = img.naturalHeight || img.height;
+              if (targetW > maxWidth) {
+                targetH = Math.round((targetH * maxWidth) / targetW);
+                targetW = maxWidth;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, targetW);
+              canvas.height = Math.max(1, targetH);
+              const ctx = canvas.getContext('2d');
+              if (!ctx) {
+                resolve(rawDataUrl);
+                return;
+              }
+              const isPng = mimeHint === 'image/png' || /^data:image\/png;base64,/i.test(rawDataUrl);
+              if (!isPng) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+              }
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              let out = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
+              // If PNG is still very large, re-encode as JPEG for fast saving/loading
+              if (out.length > 1400000) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                out = canvas.toDataURL('image/jpeg', 0.8);
+              }
+              resolve(out);
+            } catch (_canvasErr) {
+              resolve(rawDataUrl);
+            }
+          };
+          img.onerror = () => reject(new Error('File gambar tidak dapat dibaca.'));
+          img.src = rawDataUrl;
+        };
+
+        if (typeof source === 'string') {
+          handleDataUrl(source);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => handleDataUrl(String(reader.result || ''), source?.type || '');
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.readAsDataURL(source);
+      });
+    }
+
+    function openImageLightbox(src, caption = 'Gambar Soal') {
+      const safeSrc = normalizeQuestionImageUrl(src);
+      if (!safeSrc) return;
+      const img = document.getElementById('image-lightbox-img');
+      const cap = document.getElementById('image-lightbox-caption');
+      if (img) img.src = safeSrc;
+      if (cap) cap.textContent = caption;
+      openModal('modal-image-lightbox');
+    }
+
+    function closeImageLightbox() {
+      const img = document.getElementById('image-lightbox-img');
+      if (img) img.removeAttribute('src');
+      closeModal('modal-image-lightbox');
+    }
+
+    function openQuestionImageById(qId) {
+      const q = state.questions.find((item) => Number(item.id) === Number(qId));
+      if (!q) return;
+      const safeSrc = normalizeQuestionImageUrl(q.image_url);
+      if (safeSrc) {
+        openImageLightbox(safeSrc, `Gambar Soal • ${q.subject || 'Bank Soal'}`);
+      }
+    }
+
+    function openCurrentExamQuestionImage() {
+      const q = state.examQuestions[state.currentQIndex];
+      if (!q) return;
+      const safeSrc = normalizeQuestionImageUrl(q.image_url);
+      if (safeSrc) {
+        openImageLightbox(safeSrc, `Gambar Soal No. ${state.currentQIndex + 1}`);
+      }
+    }
+
+    function openQuestionFormImageLightbox() {
+      const val = document.getElementById('q-form-image-url')?.value || '';
+      const safeSrc = normalizeQuestionImageUrl(val);
+      if (safeSrc) {
+        openImageLightbox(safeSrc, 'Pratinjau Gambar Soal');
+      }
+    }
+
+    function updateQuestionFormImagePreview() {
+      const inputEl = document.getElementById('q-form-image-url');
+      const boxEl = document.getElementById('q-form-image-preview-box');
+      const imgEl = document.getElementById('q-form-image-preview-img');
+      const errEl = document.getElementById('q-form-image-preview-error');
+      if (!inputEl || !boxEl || !imgEl || !errEl) return;
+
+      const raw = inputEl.value.trim();
+      if (!raw) {
+        boxEl.classList.add('hidden');
+        errEl.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+        imgEl.removeAttribute('src');
+        return;
+      }
+
+      const safeSrc = normalizeQuestionImageUrl(raw);
+      boxEl.classList.remove('hidden');
+      if (!safeSrc) {
+        imgEl.classList.add('hidden');
+        imgEl.removeAttribute('src');
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      imgEl.classList.remove('hidden');
+      imgEl.onload = () => {
+        errEl.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+      };
+      imgEl.onerror = () => {
+        imgEl.classList.add('hidden');
+        errEl.classList.remove('hidden');
+      };
+      imgEl.src = safeSrc;
+    }
+
+    function clearQuestionFormImage() {
+      const inputEl = document.getElementById('q-form-image-url');
+      const fileEl = document.getElementById('q-form-image-file');
+      const statusEl = document.getElementById('q-form-image-status');
+      if (inputEl) inputEl.value = '';
+      if (fileEl) fileEl.value = '';
+      if (statusEl) {
+        statusEl.textContent = '';
+        statusEl.classList.add('hidden');
+      }
+      updateQuestionFormImagePreview();
+    }
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        const lb = document.getElementById('modal-image-lightbox');
+        if (lb && !lb.classList.contains('hidden')) {
+          closeImageLightbox();
+        }
+      }
+    });
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
@@ -2463,10 +2689,30 @@
 
       const imgBox = document.getElementById('q-image-container');
       const imgEl = document.getElementById('q-image-preview');
-      if (q.image_url && String(q.image_url).trim()) {
-        imgEl.src = q.image_url;
+      const imgErr = document.getElementById('q-image-error');
+      const zoomBtn = document.getElementById('btn-zoom-q-image');
+      const safeImgUrl = normalizeQuestionImageUrl(q.image_url);
+      if (safeImgUrl) {
+        imgErr.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+        if (zoomBtn) zoomBtn.classList.remove('hidden');
+        imgEl.onload = () => {
+          imgErr.classList.add('hidden');
+          imgEl.classList.remove('hidden');
+          if (zoomBtn) zoomBtn.classList.remove('hidden');
+        };
+        imgEl.onerror = () => {
+          imgEl.classList.add('hidden');
+          if (zoomBtn) zoomBtn.classList.add('hidden');
+          imgErr.classList.remove('hidden');
+        };
+        imgEl.src = safeImgUrl;
         imgBox.classList.remove('hidden');
       } else {
+        imgEl.onload = null;
+        imgEl.onerror = null;
+        imgEl.removeAttribute('src');
+        imgErr.classList.add('hidden');
         imgBox.classList.add('hidden');
       }
 
@@ -2948,14 +3194,16 @@
       listEl.innerHTML = filtered
         .map((q, idx) => {
           const isEssay = (q.question_type || 'mc') === 'essay';
+          const safeImg = normalizeQuestionImageUrl(q.image_url);
           return `
-            <div class="p-4 rounded-2xl border border-slate-200 hover:border-sky-300 transition space-y-2">
+            <div class="p-4 rounded-2xl border border-slate-200 hover:border-sky-300 transition space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-xs font-black">#${idx + 1} • ${escapeHtml(q.subject)}</span>
                   <span class="px-2.5 py-0.5 rounded-lg ${isEssay ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'} text-xs font-extrabold">
                     ${isEssay ? 'Uraian' : `PG • Kunci: ${escapeHtml(q.correct_option)}`}
                   </span>
+                  ${safeImg ? `<span class="px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-[11px] font-black">Ada Gambar</span>` : ''}
                   <span class="text-xs font-bold text-slate-500">(${q.points || 15} Poin)</span>
                 </div>
                 <div class="flex gap-2">
@@ -2963,6 +3211,14 @@
                   <button type="button" onclick="deleteQuestion(${q.id})" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs">Hapus</button>
                 </div>
               </div>
+              ${
+                safeImg
+                  ? `<div class="pt-0.5">
+                      <img src="${escapeHtml(safeImg)}" alt="Gambar Soal #${idx + 1}" onclick="openQuestionImageById(${Number(q.id)})" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" title="Klik untuk memperbesar gambar" class="max-h-48 max-w-full rounded-xl border border-slate-200 bg-slate-50 object-contain cursor-zoom-in hover:opacity-95 transition" />
+                      <div class="hidden inline-block px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">Gambar gagal dimuat (klik Edit untuk mengganti gambar).</div>
+                    </div>`
+                  : ''
+              }
               <p class="text-sm font-bold text-slate-900 whitespace-pre-line">${escapeHtml(q.question_text)}</p>
               ${
                 isEssay
@@ -3045,7 +3301,15 @@
         document.getElementById('q-form-rubric').value = '';
       }
 
+      const fileInput = document.getElementById('q-form-image-file');
+      const statusEl = document.getElementById('q-form-image-status');
+      if (fileInput) fileInput.value = '';
+      if (statusEl) {
+        statusEl.textContent = '';
+        statusEl.classList.add('hidden');
+      }
       toggleQuestionTypeFields();
+      updateQuestionFormImagePreview();
       openModal('modal-question');
     }
 
@@ -3058,10 +3322,24 @@
     async function handleUploadQuestionImage(e) {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const dataUrl = reader.result;
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('Pilih file gambar yang valid (PNG, JPG, WEBP, atau GIF).', 'warning');
+        e.target.value = '';
+        return;
+      }
+
+      const statusEl = document.getElementById('q-form-image-status');
+      const setStatus = (msg) => {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.classList.toggle('hidden', !msg);
+      };
+
+      try {
+        setStatus('Memproses & mengompres gambar...');
+        const dataUrl = await compressImageToDataUrl(file, 1280, 0.85);
         if (isSupabaseMode && authToken) {
+          setStatus('Mengunggah gambar ke penyimpanan cloud...');
           try {
             const res = await fetch('/api/db/storage/question-images', {
               method: 'POST',
@@ -3071,27 +3349,40 @@
             const json = await res.json().catch(() => ({}));
             if (res.ok && json.publicUrl) {
               document.getElementById('q-form-image-url').value = json.publicUrl;
+              setStatus('Gambar tersimpan di cloud Supabase.');
+              updateQuestionFormImagePreview();
               showToast('Gambar berhasil diunggah ke cloud Supabase!', 'success');
               return;
             }
-          } catch (err) {}
+          } catch (_err) {}
         }
         document.getElementById('q-form-image-url').value = dataUrl;
-        showToast('Gambar dilampirkan ke soal.', 'success');
-      };
-      reader.readAsDataURL(file);
+        setStatus('Gambar siap disimpan bersama soal.');
+        updateQuestionFormImagePreview();
+        showToast('Gambar berhasil dilampirkan ke soal!', 'success');
+      } catch (err) {
+        setStatus('');
+        showToast(err?.message || 'Gagal memproses file gambar.', 'error');
+      }
     }
 
     async function saveQuestionForm(e) {
       e.preventDefault();
       const editId = document.getElementById('q-form-id').value;
       const qType = document.getElementById('q-form-type').value;
+      const rawImageUrl = document.getElementById('q-form-image-url').value.trim();
+      const normalizedImageUrl = normalizeQuestionImageUrl(rawImageUrl);
+      if (rawImageUrl && !normalizedImageUrl) {
+        showToast('URL gambar tidak valid. Gunakan link https:// atau unggah file gambar.', 'warning');
+        return;
+      }
+
       const payload = {
         subject: document.getElementById('q-form-subject').value,
         question_type: qType,
         points: Number(document.getElementById('q-form-points').value || 15),
         question_text: document.getElementById('q-form-text').value.trim(),
-        image_url: document.getElementById('q-form-image-url').value.trim(),
+        image_url: normalizedImageUrl,
         option_a: qType === 'mc' ? document.getElementById('q-form-opt-a').value.trim() : '',
         option_b: qType === 'mc' ? document.getElementById('q-form-opt-b').value.trim() : '',
         option_c: qType === 'mc' ? document.getElementById('q-form-opt-c').value.trim() : '',
@@ -3103,16 +3394,24 @@
       if (editId) {
         const idx = state.questions.findIndex((q) => Number(q.id) === Number(editId));
         if (idx !== -1) {
-          state.questions[idx] = { ...state.questions[idx], ...payload };
-          if (isSupabaseMode && supabaseClient) {
-            await sbUpdateSafe('questions', payload, 'id', Number(editId));
+          if (isSupabaseMode && authToken) {
+            const { error } = await sbUpdateSafe('questions', payload, 'id', Number(editId));
+            if (error) {
+              showToast(`Gagal menyimpan perubahan ke server: ${error.message || 'Coba lagi'}`, 'error');
+              return;
+            }
           }
+          state.questions[idx] = { ...state.questions[idx], ...payload };
         }
         showToast('Soal berhasil diperbarui!', 'success');
       } else {
         const newQ = { id: Date.now(), ...payload };
-        if (isSupabaseMode && supabaseClient) {
-          const { data } = await sbInsertSafe('questions', payload, true);
+        if (isSupabaseMode && authToken) {
+          const { data, error } = await sbInsertSafe('questions', payload, true);
+          if (error) {
+            showToast(`Gagal menyimpan soal ke server: ${error.message || 'Coba lagi'}`, 'error');
+            return;
+          }
           if (data && data.id) newQ.id = data.id;
         }
         state.questions.push(newQ);
@@ -3138,7 +3437,7 @@
     // --- TEMPLATES & MULTI-FORMAT QUESTION IMPORTERS (TXT, WORD, EXCEL, PASTE) ---
     function downloadTxtQuestionTemplate() {
       const subj = state.activeBankSubject === 'all' ? 'Matematika' : state.activeBankSubject;
-      const content = `# TEMPLATE IMPORT SOAL TXT - APLIKASI UJIAN SD KREASI\nMAPEL: ${subj}\nJENIS: PG\nPOIN: 15\nSOAL: Hasil dari 125 + 275 adalah ...\nA. 300\nB. 350\nC. 400\nD. 450\nKUNCI: C\n\nMAPEL: ${subj}\nJENIS: URAIAN\nPOIN: 25\nSOAL: Jelaskan langkah pengerjaan soal cerita di atas!\nRUBRIK: Menuliskan langkah dengan benar mendapat skor penuh (25 poin).\n`;
+      const content = `# TEMPLATE IMPORT SOAL TXT - APLIKASI UJIAN SD KREASI\nMAPEL: ${subj}\nJENIS: PG\nPOIN: 15\nSOAL: Hasil dari 125 + 275 adalah ...\nGAMBAR: \nA. 300\nB. 350\nC. 400\nD. 450\nKUNCI: C\n\nMAPEL: ${subj}\nJENIS: URAIAN\nPOIN: 25\nSOAL: Jelaskan langkah pengerjaan soal cerita di atas!\nRUBRIK: Menuliskan langkah dengan benar mendapat skor penuh (25 poin).\n`;
       const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -3197,7 +3496,7 @@
             question_type: cur.question_type || 'mc',
             points: Number(cur.points || 15),
             question_text: cur.question_text.trim(),
-            image_url: '',
+            image_url: normalizeQuestionImageUrl(cur.image_url || ''),
             option_a: cur.option_a || '',
             option_b: cur.option_b || '',
             option_c: cur.option_c || '',
@@ -3220,6 +3519,12 @@
         } else if (/^POIN\s*:/i.test(line)) {
           if (!cur) cur = { subject: currentSubj };
           cur.points = parseInt(line.replace(/^POIN\s*:/i, '').trim(), 10) || 15;
+        } else if (/^(?:GAMBAR|IMAGE|IMG|URL_GAMBAR)\s*:/i.test(line)) {
+          const imgVal = line.replace(/^(?:GAMBAR|IMAGE|IMG|URL_GAMBAR)\s*:/i, '').trim();
+          if (imgVal) {
+            if (!cur) cur = { subject: currentSubj };
+            if (!cur.image_url) cur.image_url = imgVal;
+          }
         } else if (/^SOAL\s*:/i.test(line)) {
           if (cur && cur.question_text) pushCurrent();
           if (!cur) cur = { subject: currentSubj };
@@ -3253,20 +3558,30 @@
         showToast('Tidak ada soal valid yang terbaca dari file/teks.', 'warning');
         return;
       }
+      let savedCount = 0;
+      let imgCount = 0;
       for (const item of list) {
-        const newQ = { id: Date.now() + Math.floor(Math.random() * 10000), ...item };
-        if (item.subject && !state.customSubjects.includes(item.subject)) {
-          state.customSubjects.push(item.subject);
+        const cleanItem = {
+          ...item,
+          image_url: normalizeQuestionImageUrl(item.image_url || '')
+        };
+        const newQ = { id: Date.now() + Math.floor(Math.random() * 10000), ...cleanItem };
+        if (cleanItem.subject && !state.customSubjects.includes(cleanItem.subject)) {
+          state.customSubjects.push(cleanItem.subject);
         }
-        if (isSupabaseMode && supabaseClient) {
-          const { data } = await sbInsertSafe('questions', item, true);
+        if (isSupabaseMode && authToken) {
+          const { data, error } = await sbInsertSafe('questions', cleanItem, true);
+          if (error) continue;
           if (data && data.id) newQ.id = data.id;
         }
         state.questions.push(newQ);
+        savedCount++;
+        if (cleanItem.image_url) imgCount++;
       }
       persistLocalState();
       renderBankSoalTab();
-      showToast(`Berhasil mengimpor ${list.length} butir soal!`, 'success');
+      const imgSuffix = imgCount > 0 ? ` (${imgCount} soal bergambar)` : '';
+      showToast(`Berhasil mengimpor ${savedCount} butir soal${imgSuffix}!`, 'success');
     }
 
     function handleImportTxtQuestions(e) {
@@ -3284,11 +3599,70 @@
     async function handleImportWordQuestions(e) {
       const file = e.target.files?.[0];
       if (!file || !window.mammoth) return;
-      const arrayBuffer = await file.arrayBuffer();
-      const result = await window.mammoth.extractRawText({ arrayBuffer });
-      const parsed = parseRawTextToQuestions(result.value || '');
-      await saveImportedQuestionsBatch(parsed);
-      e.target.value = '';
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const htmlResult = await window.mammoth.convertToHtml({ arrayBuffer });
+        const doc = new DOMParser().parseFromString(htmlResult.value || '', 'text/html');
+        const extractedLines = [];
+        let inlineBuf = '';
+
+        const flushInline = () => {
+          const clean = inlineBuf.replace(/[ \t\r\n]+/g, ' ').trim();
+          if (clean) extractedLines.push(clean);
+          inlineBuf = '';
+        };
+
+        const BLOCK_TAGS = new Set(['P', 'DIV', 'LI', 'TR', 'TD', 'TH', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'BLOCKQUOTE']);
+
+        const walkNode = async (node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            inlineBuf += node.textContent || '';
+            return;
+          }
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          const tag = node.tagName.toUpperCase();
+          if (tag === 'BR') {
+            flushInline();
+            return;
+          }
+          if (tag === 'IMG') {
+            flushInline();
+            const rawSrc = node.getAttribute('src') || '';
+            if (rawSrc.startsWith('data:image/')) {
+              try {
+                const compressed = await compressImageToDataUrl(rawSrc, 1280, 0.85);
+                extractedLines.push(`GAMBAR: ${compressed}`);
+              } catch (_err) {
+                const safe = normalizeQuestionImageUrl(rawSrc);
+                if (safe) extractedLines.push(`GAMBAR: ${safe}`);
+              }
+            } else {
+              const safe = normalizeQuestionImageUrl(rawSrc);
+              if (safe) extractedLines.push(`GAMBAR: ${safe}`);
+            }
+            return;
+          }
+          const isBlock = BLOCK_TAGS.has(tag);
+          if (isBlock) flushInline();
+          for (const child of Array.from(node.childNodes)) {
+            await walkNode(child);
+          }
+          if (isBlock) flushInline();
+        };
+
+        await walkNode(doc.body);
+        flushInline();
+        let parsed = parseRawTextToQuestions(extractedLines.join('\n'));
+        if (!parsed.length) {
+          const rawRes = await window.mammoth.extractRawText({ arrayBuffer });
+          parsed = parseRawTextToQuestions(rawRes.value || '');
+        }
+        await saveImportedQuestionsBatch(parsed);
+      } catch (_err) {
+        showToast('Gagal membaca file Word (.docx). Pastikan format file valid.', 'error');
+      } finally {
+        e.target.value = '';
+      }
     }
 
     function handleImportExcelQuestions(e) {
@@ -3312,7 +3686,7 @@
             correct_option: String(r.Kunci_Jawaban || 'A').trim().toUpperCase(),
             points: Number(r.Bobot_Poin || 15),
             rubric: String(r.Rubrik_Uraian || '').trim(),
-            image_url: String(r.URL_Gambar || '').trim()
+            image_url: normalizeQuestionImageUrl(r.URL_Gambar || r.Gambar || r.Image || r.image_url || '')
           }));
         await saveImportedQuestionsBatch(mapped);
         e.target.value = '';
@@ -3472,12 +3846,19 @@
       box.innerHTML = ordered
         .map((q) => {
           const checked = currentlyChecked.has(Number(q.id)) ? 'checked' : '';
+          const safeImg = normalizeQuestionImageUrl(q.image_url);
           return `
             <label class="flex items-start gap-2.5 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
               <input type="checkbox" value="${q.id}" data-subj="${escapeHtml(q.subject)}" ${checked} class="mt-0.5 exam-q-checkbox" />
-              <div>
+              ${
+                safeImg
+                  ? `<img src="${escapeHtml(safeImg)}" alt="Gambar" class="w-10 h-10 rounded-lg border border-slate-200 object-cover shrink-0 bg-slate-50" onerror="this.classList.add('hidden')" />`
+                  : ''
+              }
+              <div class="min-w-0">
                 <span class="text-[11px] font-black text-sky-700">[${escapeHtml(q.subject)}]</span>
-                <span class="text-slate-800">${escapeHtml(q.question_text.slice(0, 90))}</span>
+                ${safeImg ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-black">Gambar</span>` : ''}
+                <span class="text-slate-800 ml-1">${escapeHtml(q.question_text.slice(0, 90))}</span>
               </div>
             </label>
           `;
@@ -4208,13 +4589,21 @@
           if (!Object.prototype.hasOwnProperty.call(sess.answers || {}, q.id)) return;
           const ansText = sess.answers[q.id] || '(Tidak dijawab)';
           const curScore = sess.essay_scores?.[q.id] ?? 0;
+          const safeImg = normalizeQuestionImageUrl(q.image_url);
           cards.push(`
             <div class="p-4 rounded-2xl border border-slate-200 space-y-2.5 text-xs font-bold">
               <div class="flex justify-between items-center">
                 <span class="font-black text-slate-900">${escapeHtml(sess.student_name)} (Kelas ${escapeHtml(sess.class_name)})</span>
                 <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-800">Maks: ${q.points || 20} Poin</span>
               </div>
-              <div class="text-slate-700">Soal: ${escapeHtml(q.question_text)}</div>
+              ${
+                safeImg
+                  ? `<div>
+                      <img src="${escapeHtml(safeImg)}" alt="Gambar Soal Uraian" onclick="openQuestionImageById(${Number(q.id)})" onerror="this.classList.add('hidden')" class="max-h-40 max-w-full rounded-xl border border-slate-200 object-contain cursor-zoom-in bg-slate-50" />
+                    </div>`
+                  : ''
+              }
+              <div class="text-slate-700 whitespace-pre-line">Soal: ${escapeHtml(q.question_text)}</div>
               <div class="p-3 rounded-xl bg-sky-50 text-slate-900 whitespace-pre-line">Jawaban Siswa: ${escapeHtml(ansText)}</div>
               <div class="text-[11px] text-slate-500">Rubrik: ${escapeHtml(q.rubric || '-')}</div>
               <div class="flex items-center gap-2 pt-1">
