@@ -388,50 +388,75 @@ app.get('/api/db/sync', requireAuth, async (req, res) => {
     return res.status(503).json({ error: 'Supabase not configured' });
   }
 
+  const requestedTable = String(req.query.table || 'all').trim();
+  if (requestedTable !== 'all' && !ALLOWED_TABLES.has(requestedTable)) {
+    return res.status(400).json({ error: 'Invalid table name' });
+  }
+
   try {
     const role = req.authUser.role;
+    const pullAll = requestedTable === 'all';
     const [uRes, qRes, eRes, sRes, vRes] = await Promise.all([
-      supabase.from('users').select('*').order('id', { ascending: true }),
-      supabase.from('questions').select('*').order('id', { ascending: true }),
-      supabase.from('exams').select('*').order('id', { ascending: true }),
-      supabase.from('exam_sessions').select('*').order('id', { ascending: false }),
-      supabase.from('violation_logs').select('*').order('id', { ascending: false })
+      pullAll || requestedTable === 'users'
+        ? supabase.from('users').select('*').order('id', { ascending: true })
+        : Promise.resolve({ data: null }),
+      pullAll || requestedTable === 'questions'
+        ? supabase.from('questions').select('*').order('id', { ascending: true })
+        : Promise.resolve({ data: null }),
+      pullAll || requestedTable === 'exams'
+        ? supabase.from('exams').select('*').order('id', { ascending: true })
+        : Promise.resolve({ data: null }),
+      pullAll || requestedTable === 'exam_sessions'
+        ? supabase.from('exam_sessions').select('*').order('id', { ascending: false })
+        : Promise.resolve({ data: null }),
+      pullAll || requestedTable === 'violation_logs'
+        ? supabase.from('violation_logs').select('*').order('id', { ascending: false })
+        : Promise.resolve({ data: null })
     ]);
 
-    const safeUsers = (uRes.data || []).map(sanitizeUser);
+    const pulledAt = new Date().toISOString();
+    const safeUsers = Array.isArray(uRes.data) ? uRes.data.map(sanitizeUser) : null;
 
     if (role === 'siswa') {
       const studentClass = String(req.authUser.class_name || '').trim().toLowerCase();
-      const visibleUsers = safeUsers.filter(
-        (u) => u.role === 'guru' || String(u.identifier) === String(req.authUser.identifier)
-      );
-      const visibleExams = (eRes.data || []).filter((ex) => {
-        if (!isExamActive(ex)) return false;
-        const target = String(ex.class_name || '').trim().toLowerCase();
-        return !target || target === 'semua' || target === 'all' || target === studentClass;
-      });
-      const ownSessions = (sRes.data || []).filter(
-        (s) => String(s.student_nisn) === String(req.authUser.identifier)
-      );
-      const ownViolations = (vRes.data || []).filter(
-        (v) => String(v.student_nisn) === String(req.authUser.identifier)
-      );
+      const visibleUsers = safeUsers
+        ? safeUsers.filter((u) => u.role === 'guru' || String(u.identifier) === String(req.authUser.identifier))
+        : undefined;
+      const visibleExams = Array.isArray(eRes.data)
+        ? eRes.data.filter((ex) => {
+            if (!isExamActive(ex)) return false;
+            const target = String(ex.class_name || '').trim().toLowerCase();
+            return !target || target === 'semua' || target === 'all' || target === studentClass;
+          })
+        : undefined;
+      const ownSessions = Array.isArray(sRes.data)
+        ? sRes.data.filter((s) => String(s.student_nisn) === String(req.authUser.identifier))
+        : undefined;
+      const ownViolations = Array.isArray(vRes.data)
+        ? vRes.data.filter((v) => String(v.student_nisn) === String(req.authUser.identifier))
+        : undefined;
       return res.json({
-        users: visibleUsers,
-        questions: qRes.data || [],
-        exams: visibleExams,
-        sessions: ownSessions,
-        violationLogs: ownViolations
+        table: requestedTable,
+        pulledAt,
+        ...(visibleUsers !== undefined ? { users: visibleUsers } : {}),
+        ...(Array.isArray(qRes.data) ? { questions: qRes.data } : {}),
+        ...(visibleExams !== undefined ? { exams: visibleExams } : {}),
+        ...(ownSessions !== undefined ? { sessions: ownSessions } : {}),
+        ...(ownViolations !== undefined ? { violationLogs: ownViolations } : {})
       });
     }
 
-    return res.json({
-      users: safeUsers,
-      questions: qRes.data || [],
-      exams: eRes.data || [],
-      sessions: sRes.data || [],
-      violationLogs: vRes.data || []
-    });
+    const payload = {
+      table: requestedTable,
+      pulledAt
+    };
+    if (safeUsers !== null) payload.users = safeUsers;
+    if (Array.isArray(qRes.data)) payload.questions = qRes.data;
+    if (Array.isArray(eRes.data)) payload.exams = eRes.data;
+    if (Array.isArray(sRes.data)) payload.sessions = sRes.data;
+    if (Array.isArray(vRes.data)) payload.violationLogs = vRes.data;
+
+    return res.json(payload);
   } catch {
     return res.status(500).json({ error: 'Gagal memuat data dari Supabase.' });
   }

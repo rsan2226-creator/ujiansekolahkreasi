@@ -303,7 +303,7 @@
 
     <!-- ==================== VIEW 5: TEACHER DASHBOARD ==================== -->
     <section id="view-teacher" class="hidden space-y-5">
-      <div class="bg-white rounded-3xl border border-sky-100 p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="bg-white rounded-3xl border border-sky-100 p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
         <div>
           <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black">Panel Guru • Aplikasi Ujian SD Kreasi</span>
           <h2 id="teacher-panel-heading" class="text-xl font-black text-slate-900 mt-1">Dashboard Guru</h2>
@@ -316,23 +316,82 @@
           <button type="button" onclick="openTeacherDefaultRulesModal()" class="px-4 py-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs border border-indigo-200 transition">
             Pengaturan Default Soal
           </button>
-          <button type="button" onclick="refreshAllDataFromCloud(true)" class="px-4 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-extrabold text-xs border border-emerald-200 transition">
-            Sinkron Cloud
+          <button type="button" onclick="pullDataFromSupabase('all')" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm transition">
+            Tarik Data Supabase
           </button>
         </div>
       </div>
 
-      <!-- Teacher Navigation Tabs -->
-      <div class="flex gap-2 overflow-x-auto pb-1">
-        <button type="button" id="ttab-btn-bank" onclick="switchTeacherTab('bank')" class="ttab-btn px-4 py-2.5 rounded-2xl text-xs font-black bg-sky-500 text-white shrink-0">1. Bank Soal</button>
-        <button type="button" id="ttab-btn-exams" onclick="switchTeacherTab('exams')" class="ttab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0">2. Paket Ujian</button>
-        <button type="button" id="ttab-btn-monitor" onclick="switchTeacherTab('monitor')" class="ttab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0">3. Live Monitoring</button>
-        <button type="button" id="ttab-btn-results" onclick="switchTeacherTab('results')" class="ttab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0">4. Rekap Nilai</button>
-        <button type="button" id="ttab-btn-violations" onclick="switchTeacherTab('violations')" class="ttab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0">5. Log Pelanggaran</button>
-        <button type="button" id="ttab-btn-cards" onclick="switchTeacherTab('cards')" class="ttab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0">6. Kartu Peserta</button>
-        <button type="button" id="ttab-btn-essay" onclick="switchTeacherTab('essay')" class="ttab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0">7. Koreksi Uraian</button>
-        <button type="button" id="ttab-btn-analysis" onclick="switchTeacherTab('analysis')" class="ttab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0">8. Analisis Soal</button>
+      <!-- Mobile Sidebar Toggle (Guru) -->
+      <div class="lg:hidden no-print">
+        <button type="button" onclick="toggleLeftSidebar('teacher')" class="w-full px-4 py-3 rounded-2xl bg-white border border-sky-100 shadow-sm flex items-center justify-between text-xs font-black text-slate-800">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            Menu Navigasi Guru
+          </span>
+          <span class="text-sky-600">Buka / Tutup</span>
+        </button>
       </div>
+
+      <!-- Teacher Left Sidebar + Content Layout -->
+      <div class="flex flex-col lg:flex-row gap-5 items-start">
+        <!-- Menu Kiri Guru -->
+        <aside id="teacher-sidebar" class="hidden lg:block w-full lg:w-64 shrink-0 lg:sticky lg:top-20 no-print">
+          <div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-3.5 space-y-3">
+            <div class="px-2.5 pt-1 flex items-center justify-between">
+              <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Menu Panel Guru</span>
+              <span class="text-[10px] font-extrabold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-lg">9 Menu</span>
+            </div>
+            <nav class="space-y-1">
+              <button type="button" id="ttab-btn-bank" onclick="switchTeacherTab('bank')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black bg-sky-500 text-white shadow-sm text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-white/20 flex items-center justify-center text-[11px]">1</span>
+                <span>Bank Soal</span>
+              </button>
+              <button type="button" id="ttab-btn-exams" onclick="switchTeacherTab('exams')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">2</span>
+                <span>Paket Ujian</span>
+              </button>
+              <button type="button" id="ttab-btn-monitor" onclick="switchTeacherTab('monitor')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">3</span>
+                <span>Live Monitoring</span>
+              </button>
+              <button type="button" id="ttab-btn-results" onclick="switchTeacherTab('results')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">4</span>
+                <span>Rekap Nilai</span>
+              </button>
+              <button type="button" id="ttab-btn-violations" onclick="switchTeacherTab('violations')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">5</span>
+                <span>Log Pelanggaran</span>
+              </button>
+              <button type="button" id="ttab-btn-cards" onclick="switchTeacherTab('cards')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">6</span>
+                <span>Kartu Peserta</span>
+              </button>
+              <button type="button" id="ttab-btn-essay" onclick="switchTeacherTab('essay')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">7</span>
+                <span>Koreksi Uraian</span>
+              </button>
+              <button type="button" id="ttab-btn-analysis" onclick="switchTeacherTab('analysis')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">8</span>
+                <span>Analisis Soal</span>
+              </button>
+              <button type="button" id="ttab-btn-supabase" onclick="switchTeacherTab('supabase')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]">9</span>
+                <span>Tarik Data Supabase</span>
+              </button>
+            </nav>
+
+            <div class="pt-2.5 border-t border-slate-100 space-y-2">
+              <button type="button" onclick="pullDataFromSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm transition">
+                Tarik Data Sekarang
+              </button>
+              <div id="teacher-sidebar-sync-time" class="text-[10px] text-center font-bold text-slate-400">Belum ditarik manual</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Konten Utama Guru -->
+        <div class="flex-1 min-w-0 w-full space-y-5">
 
       <!-- TAB 1: BANK SOAL PER MATA PELAJARAN -->
       <div id="ttab-bank" class="ttab-panel bg-white rounded-3xl border border-sky-100 p-5 sm:p-6 space-y-5">
@@ -497,27 +556,78 @@
         </div>
         <div id="item-analysis-container" class="space-y-4"></div>
       </div>
+
+      <!-- TAB 9: TARIK DATA SUPABASE (GURU) -->
+      <div id="ttab-supabase" class="hidden ttab-panel bg-white rounded-3xl border border-emerald-100 p-5 sm:p-6 space-y-5">
+        <div id="teacher-supabase-pull-container" class="space-y-5"></div>
+      </div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 6: ADMIN DASHBOARD ==================== -->
     <section id="view-admin" class="hidden space-y-5">
-      <div class="bg-gradient-to-r from-slate-800 to-indigo-900 text-white rounded-3xl p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="bg-gradient-to-r from-slate-800 to-indigo-900 text-white rounded-3xl p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
         <div>
           <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-black">Administrator • Aplikasi Ujian SD Kreasi</span>
           <h2 class="text-2xl font-black mt-1">Dashboard Admin Sekolah</h2>
-          <p class="text-xs text-slate-300 font-semibold">Kelola kuota login guru kelas, akun guru &amp; siswa, live monitoring, serta kebijakan pengerjaan soal.</p>
+          <p class="text-xs text-slate-300 font-semibold">Kelola kuota login guru kelas, akun guru &amp; siswa, live monitoring, kebijakan soal, dan tarik data Supabase.</p>
         </div>
-        <button type="button" onclick="refreshAllDataFromCloud(true)" class="px-4 py-2.5 rounded-2xl bg-white text-slate-900 font-black text-xs hover:bg-slate-100 transition self-start md:self-auto">
-          Sinkronkan Semua Data
+        <button type="button" onclick="pullDataFromSupabase('all')" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-sm transition self-start md:self-auto">
+          Tarik Data Supabase
         </button>
       </div>
 
-      <!-- Admin Tabs -->
-      <div class="flex gap-2 overflow-x-auto pb-1">
-        <button type="button" id="atab-btn-monitor" onclick="switchAdminTab('monitor')" class="atab-btn px-4 py-2.5 rounded-2xl text-xs font-black bg-indigo-600 text-white shrink-0">1. Live Monitoring Siswa</button>
-        <button type="button" id="atab-btn-teachers" onclick="switchAdminTab('teachers')" class="atab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0">2. Kelola Guru, Siswa &amp; Kuota</button>
-        <button type="button" id="atab-btn-policy" onclick="switchAdminTab('policy')" class="atab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0">3. Kebijakan Pengerjaan Soal</button>
+      <!-- Mobile Sidebar Toggle (Admin) -->
+      <div class="lg:hidden no-print">
+        <button type="button" onclick="toggleLeftSidebar('admin')" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between text-xs font-black text-slate-800">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            Menu Navigasi Admin
+          </span>
+          <span class="text-indigo-600">Buka / Tutup</span>
+        </button>
       </div>
+
+      <!-- Admin Left Sidebar + Content Layout -->
+      <div class="flex flex-col lg:flex-row gap-5 items-start">
+        <!-- Menu Kiri Admin -->
+        <aside id="admin-sidebar" class="hidden lg:block w-full lg:w-64 shrink-0 lg:sticky lg:top-20 no-print">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-3.5 space-y-3">
+            <div class="px-2.5 pt-1 flex items-center justify-between">
+              <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Menu Admin</span>
+              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">4 Menu</span>
+            </div>
+            <nav class="space-y-1">
+              <button type="button" id="atab-btn-monitor" onclick="switchAdminTab('monitor')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black bg-indigo-600 text-white shadow-sm text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-white/20 flex items-center justify-center text-[11px]">1</span>
+                <span>Live Monitoring Siswa</span>
+              </button>
+              <button type="button" id="atab-btn-teachers" onclick="switchAdminTab('teachers')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">2</span>
+                <span>Kelola Guru, Siswa &amp; Kuota</span>
+              </button>
+              <button type="button" id="atab-btn-policy" onclick="switchAdminTab('policy')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">3</span>
+                <span>Kebijakan Pengerjaan Soal</span>
+              </button>
+              <button type="button" id="atab-btn-supabase" onclick="switchAdminTab('supabase')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]">4</span>
+                <span>Tarik Data Supabase</span>
+              </button>
+            </nav>
+
+            <div class="pt-2.5 border-t border-slate-100 space-y-2">
+              <button type="button" onclick="pullDataFromSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm transition">
+                Tarik Data Sekarang
+              </button>
+              <div id="admin-sidebar-sync-time" class="text-[10px] text-center font-bold text-slate-400">Belum ditarik manual</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Konten Utama Admin -->
+        <div class="flex-1 min-w-0 w-full space-y-5">
 
       <!-- ADMIN TAB 1: LIVE MONITORING -->
       <div id="atab-monitor" class="atab-panel bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-5">
@@ -666,6 +776,13 @@
           <button type="button" onclick="saveAdminExamPolicy(true)" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs">
             Simpan &amp; Terapkan ke Semua Paket Ujian
           </button>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 4: TARIK DATA SUPABASE -->
+      <div id="atab-supabase" class="hidden atab-panel bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 space-y-5">
+        <div id="admin-supabase-pull-container" class="space-y-5"></div>
+      </div>
         </div>
       </div>
     </section>
@@ -1292,7 +1409,10 @@
       isLocked: false,
       violationCount: 0,
       lastViolationTs: 0,
-      lockCountdownInterval: null
+      lockCountdownInterval: null,
+      lastSupabasePull: null,
+      supabasePullHistory: [],
+      isPullingSupabase: false
     };
 
     function persistLocalState() {
@@ -1509,27 +1629,257 @@
     }
 
     async function refreshAllDataFromCloud(notify = false) {
-      if (!isSupabaseMode || !authToken) {
-        if (notify) showToast('Aplikasi berjalan dalam mode penyimpanan lokal.', 'info');
+      return pullDataFromSupabase('all', notify);
+    }
+
+    async function pullDataFromSupabase(table = 'all', notify = true) {
+      if (state.isPullingSupabase) return;
+
+      if (!isSupabaseMode) {
+        await initSupabaseConnection();
+      }
+
+      if (!isSupabaseMode) {
+        if (notify) showToast('Supabase belum terhubung. Periksa konfigurasi server atau schema database.', 'warning');
+        renderSupabasePullPanels();
         return;
       }
-      try {
-        const res = await fetch('/api/db/sync', { headers: getAuthHeaders() });
-        if (!res.ok) throw new Error('Sync failed');
-        const data = await res.json();
 
-        if (Array.isArray(data.users) && data.users.length) state.users = data.users;
-        if (Array.isArray(data.questions) && data.questions.length) state.questions = data.questions;
-        if (Array.isArray(data.exams) && data.exams.length) state.exams = data.exams;
-        if (Array.isArray(data.sessions)) state.sessions = data.sessions;
-        if (Array.isArray(data.violationLogs)) state.violationLogs = data.violationLogs;
+      if (!authToken) {
+        if (notify) showToast('Sesi login cloud belum aktif. Silakan keluar lalu masuk kembali untuk menarik data Supabase.', 'warning');
+        renderSupabasePullPanels();
+        return;
+      }
+
+      state.isPullingSupabase = true;
+      renderSupabasePullPanels();
+
+      const tableLabels = {
+        all: 'Semua Tabel',
+        users: 'Akun Guru & Siswa',
+        questions: 'Bank Soal',
+        exams: 'Paket Ujian',
+        exam_sessions: 'Sesi & Nilai Ujian',
+        violation_logs: 'Log Pelanggaran'
+      };
+
+      try {
+        const res = await fetch(`/api/db/sync?table=${encodeURIComponent(table)}`, {
+          headers: getAuthHeaders()
+        });
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.error || 'Gagal menarik data Supabase');
+        }
+        const data = await res.json();
+        let pulledCount = 0;
+
+        if (Array.isArray(data.users)) {
+          state.users = data.users;
+          pulledCount += data.users.length;
+        }
+        if (Array.isArray(data.questions)) {
+          state.questions = data.questions;
+          pulledCount += data.questions.length;
+        }
+        if (Array.isArray(data.exams)) {
+          state.exams = data.exams;
+          pulledCount += data.exams.length;
+        }
+        if (Array.isArray(data.sessions)) {
+          state.sessions = data.sessions;
+          pulledCount += data.sessions.length;
+        }
+        if (Array.isArray(data.violationLogs)) {
+          state.violationLogs = data.violationLogs;
+          pulledCount += data.violationLogs.length;
+        }
+
+        const nowLabel = new Date(data.pulledAt || Date.now()).toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        state.lastSupabasePull = nowLabel;
+        state.supabasePullHistory.unshift({
+          time: nowLabel,
+          table: tableLabels[table] || table,
+          count: pulledCount,
+          status: 'Berhasil'
+        });
+        state.supabasePullHistory = state.supabasePullHistory.slice(0, 8);
 
         persistLocalState();
         refreshCurrentActiveView();
-        if (notify) showToast('Data berhasil disinkronkan dari Supabase!', 'success');
+        if (notify) {
+          showToast(`Berhasil menarik ${pulledCount} data (${tableLabels[table] || table}) dari Supabase!`, 'success');
+        }
       } catch (err) {
-        if (notify) showToast('Gagal memuat ulang sebagian data cloud.', 'warning');
+        const nowLabel = new Date().toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        state.supabasePullHistory.unshift({
+          time: nowLabel,
+          table: tableLabels[table] || table,
+          count: 0,
+          status: 'Gagal'
+        });
+        state.supabasePullHistory = state.supabasePullHistory.slice(0, 8);
+        if (notify) showToast(err.message || 'Gagal menarik data dari Supabase.', 'error');
+      } finally {
+        state.isPullingSupabase = false;
+        renderSupabasePullPanels();
       }
+    }
+
+    function renderSupabasePullPanels() {
+      const syncText = state.lastSupabasePull
+        ? `Terakhir ditarik: ${state.lastSupabasePull}`
+        : 'Belum ditarik manual';
+      const tTime = document.getElementById('teacher-sidebar-sync-time');
+      const aTime = document.getElementById('admin-sidebar-sync-time');
+      if (tTime) tTime.textContent = syncText;
+      if (aTime) aTime.textContent = syncText;
+
+      const targets = [
+        document.getElementById('teacher-supabase-pull-container'),
+        document.getElementById('admin-supabase-pull-container')
+      ].filter(Boolean);
+
+      if (!targets.length) return;
+
+      const teachersCount = state.users.filter((u) => u.role === 'guru').length;
+      const studentsCount = state.users.filter((u) => u.role === 'siswa').length;
+      const pulling = state.isPullingSupabase;
+
+      const tables = [
+        {
+          key: 'users',
+          title: 'Akun Guru & Siswa',
+          desc: `${teachersCount} Guru • ${studentsCount} Siswa`,
+          count: state.users.length,
+          accent: 'bg-indigo-50 text-indigo-700 border-indigo-100'
+        },
+        {
+          key: 'questions',
+          title: 'Bank Soal',
+          desc: 'Seluruh butir soal PG & Uraian',
+          count: state.questions.length,
+          accent: 'bg-sky-50 text-sky-700 border-sky-100'
+        },
+        {
+          key: 'exams',
+          title: 'Paket Ujian & Token',
+          desc: `${state.exams.filter((ex) => isExamPackageActive(ex)).length} Aktif`,
+          count: state.exams.length,
+          accent: 'bg-amber-50 text-amber-800 border-amber-100'
+        },
+        {
+          key: 'exam_sessions',
+          title: 'Sesi & Nilai Ujian',
+          desc: `${state.sessions.filter((s) => s.status === 'submitted').length} Selesai`,
+          count: state.sessions.length,
+          accent: 'bg-emerald-50 text-emerald-700 border-emerald-100'
+        },
+        {
+          key: 'violation_logs',
+          title: 'Log Pelanggaran',
+          desc: 'Catatan anti-curang siswa',
+          count: state.violationLogs.length,
+          accent: 'bg-rose-50 text-rose-700 border-rose-100'
+        }
+      ];
+
+      const historyHtml = state.supabasePullHistory.length
+        ? `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-black text-slate-600 uppercase border-b border-slate-200">
+                  <th class="py-2 px-3">Waktu</th>
+                  <th class="py-2 px-3">Sumber Tabel</th>
+                  <th class="py-2 px-3">Jumlah Data</th>
+                  <th class="py-2 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.supabasePullHistory
+                  .map(
+                    (h) => `
+                  <tr class="border-b border-slate-100 text-xs font-bold">
+                    <td class="py-2 px-3 font-mono text-slate-600">${escapeHtml(h.time)}</td>
+                    <td class="py-2 px-3 text-slate-900">${escapeHtml(h.table)}</td>
+                    <td class="py-2 px-3 font-black text-slate-800">${Number(h.count)} baris</td>
+                    <td class="py-2 px-3">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${
+                        h.status === 'Berhasil' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                      }">${escapeHtml(h.status)}</span>
+                    </td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `
+        : `<p class="text-xs font-bold text-slate-400">Belum ada riwayat penarikan data pada sesi ini. Klik tombol "Tarik Semua Data dari Supabase" di atas.</p>`;
+
+      const html = `
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-lg font-black text-slate-900">Tarik Data Supabase</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${
+                isSupabaseMode ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
+              }">${isSupabaseMode ? '● Terhubung ke Supabase' : '○ Mode Lokal'}</span>
+            </div>
+            <p class="text-xs text-slate-500 font-semibold mt-0.5">
+              Ambil data terbaru langsung dari database Supabase ke aplikasi (${escapeHtml(syncText)}).
+            </p>
+          </div>
+          <button type="button" ${pulling ? 'disabled' : ''} onclick="pullDataFromSupabase('all')" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white font-black text-xs shadow-sm transition">
+            ${pulling ? 'Menarik Data...' : 'Tarik Semua Data dari Supabase'}
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+          ${tables
+            .map(
+              (t) => `
+            <div class="p-4 rounded-2xl border ${t.accent} flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-black text-slate-900">${escapeHtml(t.title)}</div>
+                  <div class="text-[11px] font-semibold text-slate-600 mt-0.5">${escapeHtml(t.desc)}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-white text-slate-900 text-sm font-black shadow-sm">${t.count}</span>
+              </div>
+              <button type="button" ${pulling ? 'disabled' : ''} onclick="pullDataFromSupabase('${t.key}')" class="w-full py-2 rounded-xl bg-white hover:bg-slate-50 disabled:opacity-50 text-slate-800 border border-slate-200 font-black text-xs transition">
+                ${pulling ? 'Memuat...' : `Tarik ${escapeHtml(t.title)}`}
+              </button>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="space-y-2.5 pt-2">
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-500">Riwayat Tarik Data Sesi Ini</h4>
+          ${historyHtml}
+        </div>
+      `;
+
+      targets.forEach((el) => {
+        el.innerHTML = html;
+      });
+    }
+
+    function toggleLeftSidebar(scope) {
+      const el = document.getElementById(scope === 'admin' ? 'admin-sidebar' : 'teacher-sidebar');
+      if (el) el.classList.toggle('hidden');
     }
 
     function refreshCurrentActiveView() {
@@ -2517,17 +2867,37 @@
       renderStudentCardsTab();
       renderEssayGradingTab();
       renderItemAnalysisTab();
+      renderSupabasePullPanels();
     }
 
     function switchTeacherTab(tabName) {
       document.querySelectorAll('.ttab-panel').forEach((p) => p.classList.add('hidden'));
       document.querySelectorAll('.ttab-btn').forEach((b) => {
-        b.className = 'ttab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0';
+        const isSupabaseBtn = b.id === 'ttab-btn-supabase';
+        b.className = isSupabaseBtn
+          ? 'ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition'
+          : 'ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition';
+        const numBadge = b.querySelector('span');
+        if (numBadge) {
+          numBadge.className = isSupabaseBtn
+            ? 'w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]'
+            : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]';
+        }
       });
       const panel = document.getElementById(`ttab-${tabName}`);
       const btn = document.getElementById(`ttab-btn-${tabName}`);
       if (panel) panel.classList.remove('hidden');
-      if (btn) btn.className = 'ttab-btn px-4 py-2.5 rounded-2xl text-xs font-black bg-sky-500 text-white shrink-0';
+      if (btn) {
+        const activeBg = tabName === 'supabase' ? 'bg-emerald-600' : 'bg-sky-500';
+        btn.className = `ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black ${activeBg} text-white shadow-sm text-left transition`;
+        const numBadge = btn.querySelector('span');
+        if (numBadge) {
+          numBadge.className = 'w-5 h-5 rounded-lg bg-white/20 text-white flex items-center justify-center text-[11px]';
+        }
+      }
+      if (tabName === 'supabase') renderSupabasePullPanels();
+      const sidebar = document.getElementById('teacher-sidebar');
+      if (sidebar && window.innerWidth < 1024) sidebar.classList.add('hidden');
     }
 
     // --- TAB 1: BANK SOAL PER MATA PELAJARAN ---
@@ -4099,6 +4469,7 @@
       document.getElementById('pol-min-submit-minutes').value = Number(pol.minSubmitMinutes || 0);
       document.getElementById('pol-max-violations').value = Number(pol.maxViolations ?? 3);
       document.getElementById('pol-allow-teacher-override').checked = pol.allowTeacherOverride !== false;
+      renderSupabasePullPanels();
     }
 
     let pendingDeleteStudentId = null;
@@ -4339,11 +4710,30 @@
     function switchAdminTab(tabName) {
       document.querySelectorAll('.atab-panel').forEach((p) => p.classList.add('hidden'));
       document.querySelectorAll('.atab-btn').forEach((b) => {
-        b.className = 'atab-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 shrink-0';
+        const isSupabaseBtn = b.id === 'atab-btn-supabase';
+        b.className = isSupabaseBtn
+          ? 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition'
+          : 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition';
+        const numBadge = b.querySelector('span');
+        if (numBadge) {
+          numBadge.className = isSupabaseBtn
+            ? 'w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]'
+            : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]';
+        }
       });
       document.getElementById(`atab-${tabName}`)?.classList.remove('hidden');
       const btn = document.getElementById(`atab-btn-${tabName}`);
-      if (btn) btn.className = 'atab-btn px-4 py-2.5 rounded-2xl text-xs font-black bg-indigo-600 text-white shrink-0';
+      if (btn) {
+        const activeBg = tabName === 'supabase' ? 'bg-emerald-600' : 'bg-indigo-600';
+        btn.className = `atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black ${activeBg} text-white shadow-sm text-left transition`;
+        const numBadge = btn.querySelector('span');
+        if (numBadge) {
+          numBadge.className = 'w-5 h-5 rounded-lg bg-white/20 text-white flex items-center justify-center text-[11px]';
+        }
+      }
+      if (tabName === 'supabase') renderSupabasePullPanels();
+      const sidebar = document.getElementById('admin-sidebar');
+      if (sidebar && window.innerWidth < 1024) sidebar.classList.add('hidden');
     }
 
     function saveAdminQuotaSettings() {
