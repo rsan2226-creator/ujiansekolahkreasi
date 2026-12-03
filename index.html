@@ -86,15 +86,31 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
 
     <!-- ==================== VIEW 1: LOGIN ==================== -->
-    <section id="view-login" class="max-w-md mx-auto mt-4 sm:mt-8">
-      <div class="bg-white rounded-3xl shadow-xl shadow-sky-100/70 border border-sky-100 p-6 sm:p-8 space-y-6">
-        <div class="text-center space-y-2">
-          <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center text-2xl font-black shadow-md">
-            CBT
+    <section id="view-login" class="max-w-md mx-auto mt-3 sm:mt-6">
+      <div class="bg-white rounded-3xl shadow-xl shadow-sky-100/70 border border-sky-100 overflow-hidden">
+        <!-- Modern Live Clock & Date Header -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-sky-900 px-5 py-4 text-white flex items-center justify-between gap-3">
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+              <span id="login-greeting-text" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-200">Selamat Datang</span>
+            </div>
+            <div id="login-date-display" class="text-xs sm:text-[13px] font-bold text-white/95 truncate">Memuat tanggal...</div>
           </div>
-          <h2 class="text-2xl font-black text-slate-900">Selamat Datang!</h2>
-          <p class="text-xs sm:text-sm text-slate-500 font-semibold">Masuk ke <strong>Aplikasi Ujian SD Kreasi</strong> sesuai peran Anda</p>
+          <div class="text-right shrink-0 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-3.5 py-2">
+            <div id="login-clock-display" class="text-lg sm:text-xl font-black tracking-wider tabular-nums leading-none text-white">00:00:00</div>
+            <div id="login-tz-display" class="text-[10px] font-extrabold text-sky-200 mt-1 uppercase tracking-widest">WAKTU LOKAL</div>
+          </div>
         </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="text-center space-y-2">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center text-2xl font-black shadow-md">
+              CBT
+            </div>
+            <h2 class="text-2xl font-black text-slate-900">Selamat Datang!</h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold">Masuk ke <strong>Aplikasi Ujian SD Kreasi</strong> sesuai peran Anda</p>
+          </div>
 
         <!-- Role Tabs -->
         <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
@@ -123,6 +139,7 @@
             Masuk Sekarang
           </button>
         </form>
+        </div>
       </div>
     </section>
 
@@ -348,7 +365,7 @@
           <div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-3.5 space-y-3">
             <div class="px-2.5 pt-1 flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Menu Panel Guru</span>
-              <span class="text-[10px] font-extrabold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-lg">9 Menu</span>
+              <span class="text-[10px] font-extrabold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-lg">10 Menu</span>
             </div>
             <nav class="space-y-1">
               <button type="button" id="ttab-btn-bank" onclick="switchTeacherTab('bank')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black bg-sky-500 text-white shadow-sm text-left transition">
@@ -368,8 +385,9 @@
                 <span>Rekap Nilai</span>
               </button>
               <button type="button" id="ttab-btn-violations" onclick="switchTeacherTab('violations')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">5</span>
-                <span>Log Pelanggaran</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">5</span>
+                <span class="flex-1 truncate">Log Pelanggaran</span>
+                <span id="teacher-violations-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shrink-0">0</span>
               </button>
               <button type="button" id="ttab-btn-cards" onclick="switchTeacherTab('cards')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
                 <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">6</span>
@@ -384,14 +402,21 @@
                 <span>Analisis Soal</span>
               </button>
               <button type="button" id="ttab-btn-supabase" onclick="switchTeacherTab('supabase')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]">9</span>
+                <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0">9</span>
                 <span>Tarik Data Supabase</span>
+              </button>
+              <button type="button" id="ttab-btn-push" onclick="switchTeacherTab('push')" class="ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-indigo-700 hover:bg-indigo-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] shrink-0">10</span>
+                <span>Kirim Data ke Supabase</span>
               </button>
             </nav>
 
             <div class="pt-2.5 border-t border-slate-100 space-y-2">
               <button type="button" onclick="pullDataFromSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm transition">
                 Tarik Data Sekarang
+              </button>
+              <button type="button" onclick="pushDataToSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-sm transition">
+                Kirim Data ke Supabase
               </button>
               <div id="teacher-sidebar-sync-time" class="text-[10px] text-center font-bold text-slate-400">Belum ditarik manual</div>
             </div>
@@ -513,14 +538,24 @@
 
       <!-- TAB 5: LOG PELANGGARAN -->
       <div id="ttab-violations" class="hidden ttab-panel bg-white rounded-3xl border border-sky-100 p-5 sm:p-6 space-y-5">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-lg font-black text-slate-900">Log Pelanggaran Anti-Curang &amp; Buka Kunci</h3>
-            <p class="text-xs text-slate-500 font-semibold">Buka kunci layar siswa yang terblokir atau pantau riwayat keluar aplikasi.</p>
+            <p class="text-xs text-slate-500 font-semibold">Pantau riwayat siswa keluar tab/aplikasi secara real-time, buka kunci layar terkunci, atau ekspor laporan.</p>
           </div>
-          <button type="button" onclick="renderViolationsTab()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-xs">Muat Ulang</button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="refreshViolationsFromCloud(true)" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs transition">Muat Ulang</button>
+            <button type="button" onclick="exportViolationsExcel('teacher')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition">Unduh Excel</button>
+            <button type="button" onclick="openClearViolationsModal('teacher')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs transition">Bersihkan Log</button>
+          </div>
         </div>
+        <div id="teacher-violations-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
         <div id="locked-sessions-panel" class="space-y-2"></div>
+        <div class="flex flex-wrap items-center gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <input id="teacher-viol-search" type="text" oninput="renderViolationsPanel('teacher')" placeholder="Cari nama atau NISN siswa..." class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none focus:border-sky-500" />
+          <select id="teacher-viol-filter-class" onchange="renderViolationsPanel('teacher')" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"></select>
+          <select id="teacher-viol-filter-exam" onchange="renderViolationsPanel('teacher')" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"></select>
+        </div>
         <div id="violation-logs-table" class="overflow-x-auto"></div>
       </div>
 
@@ -569,6 +604,11 @@
       <div id="ttab-supabase" class="hidden ttab-panel bg-white rounded-3xl border border-emerald-100 p-5 sm:p-6 space-y-5">
         <div id="teacher-supabase-pull-container" class="space-y-5"></div>
       </div>
+
+      <!-- TAB 10: KIRIM DATA KE SUPABASE (GURU) -->
+      <div id="ttab-push" class="hidden ttab-panel bg-white rounded-3xl border border-indigo-100 p-5 sm:p-6 space-y-5">
+        <div id="teacher-supabase-push-container" class="space-y-5"></div>
+      </div>
         </div>
       </div>
     </section>
@@ -579,11 +619,16 @@
         <div>
           <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-black">Administrator • Aplikasi Ujian SD Kreasi</span>
           <h2 class="text-2xl font-black mt-1">Dashboard Admin Sekolah</h2>
-          <p class="text-xs text-slate-300 font-semibold">Kelola kuota login guru kelas, akun guru &amp; siswa, live monitoring, kebijakan soal, dan tarik data Supabase.</p>
+          <p class="text-xs text-slate-300 font-semibold">Kelola kuota login guru kelas, akun guru &amp; siswa, live monitoring, kebijakan soal, tarik &amp; kirim data Supabase.</p>
         </div>
-        <button type="button" onclick="pullDataFromSupabase('all')" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-sm transition self-start md:self-auto">
-          Tarik Data Supabase
-        </button>
+        <div class="flex flex-wrap gap-2 self-start md:self-auto">
+          <button type="button" onclick="pullDataFromSupabase('all')" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-sm transition">
+            Tarik Data Supabase
+          </button>
+          <button type="button" onclick="pushDataToSupabase('all')" class="px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs shadow-sm transition">
+            Kirim Data ke Supabase
+          </button>
+        </div>
       </div>
 
       <!-- Mobile Sidebar Toggle (Admin) -->
@@ -604,30 +649,42 @@
           <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-3.5 space-y-3">
             <div class="px-2.5 pt-1 flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Menu Admin</span>
-              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">4 Menu</span>
+              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">6 Menu</span>
             </div>
             <nav class="space-y-1">
               <button type="button" id="atab-btn-monitor" onclick="switchAdminTab('monitor')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black bg-indigo-600 text-white shadow-sm text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-white/20 flex items-center justify-center text-[11px]">1</span>
+                <span class="w-5 h-5 rounded-lg bg-white/20 flex items-center justify-center text-[11px] shrink-0">1</span>
                 <span>Live Monitoring Siswa</span>
               </button>
               <button type="button" id="atab-btn-teachers" onclick="switchAdminTab('teachers')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">2</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">2</span>
                 <span>Kelola Guru, Siswa &amp; Kuota</span>
               </button>
               <button type="button" id="atab-btn-policy" onclick="switchAdminTab('policy')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]">3</span>
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">3</span>
                 <span>Kebijakan Pengerjaan Soal</span>
               </button>
+              <button type="button" id="atab-btn-violations" onclick="switchAdminTab('violations')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0">4</span>
+                <span class="flex-1 truncate">Log Pelanggaran</span>
+                <span id="admin-violations-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shrink-0">0</span>
+              </button>
               <button type="button" id="atab-btn-supabase" onclick="switchAdminTab('supabase')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition">
-                <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]">4</span>
+                <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0">5</span>
                 <span>Tarik Data Supabase</span>
+              </button>
+              <button type="button" id="atab-btn-push" onclick="switchAdminTab('push')" class="atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-sky-700 hover:bg-sky-50 text-left transition">
+                <span class="w-5 h-5 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-[11px] shrink-0">6</span>
+                <span>Kirim Data ke Supabase</span>
               </button>
             </nav>
 
             <div class="pt-2.5 border-t border-slate-100 space-y-2">
               <button type="button" onclick="pullDataFromSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm transition">
                 Tarik Data Sekarang
+              </button>
+              <button type="button" onclick="pushDataToSupabase('all')" class="w-full py-2.5 px-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-xs shadow-sm transition">
+                Kirim Data ke Supabase
               </button>
               <div id="admin-sidebar-sync-time" class="text-[10px] text-center font-bold text-slate-400">Belum ditarik manual</div>
             </div>
@@ -787,9 +844,37 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 4: TARIK DATA SUPABASE -->
+      <!-- ADMIN TAB 4: LOG PELANGGARAN -->
+      <div id="atab-violations" class="hidden atab-panel bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-black text-slate-900">Log Pelanggaran Anti-Curang Seluruh Kelas</h3>
+            <p class="text-xs text-slate-500 font-semibold">Pantau pelanggaran siswa lintas kelas, buka kunci layar ujian terkunci, atau bersihkan log.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="refreshViolationsFromCloud(true)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs transition">Muat Ulang</button>
+            <button type="button" onclick="exportViolationsExcel('admin')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition">Unduh Excel</button>
+            <button type="button" onclick="openClearViolationsModal('admin')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs transition">Bersihkan Log</button>
+          </div>
+        </div>
+        <div id="admin-violations-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="admin-locked-sessions-panel" class="space-y-2"></div>
+        <div class="flex flex-wrap items-center gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <input id="admin-viol-search" type="text" oninput="renderViolationsPanel('admin')" placeholder="Cari nama atau NISN siswa..." class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none focus:border-indigo-500" />
+          <select id="admin-viol-filter-class" onchange="renderViolationsPanel('admin')" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"></select>
+          <select id="admin-viol-filter-exam" onchange="renderViolationsPanel('admin')" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"></select>
+        </div>
+        <div id="admin-violation-logs-table" class="overflow-x-auto"></div>
+      </div>
+
+      <!-- ADMIN TAB 5: TARIK DATA SUPABASE -->
       <div id="atab-supabase" class="hidden atab-panel bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 space-y-5">
         <div id="admin-supabase-pull-container" class="space-y-5"></div>
+      </div>
+
+      <!-- ADMIN TAB 6: KIRIM DATA KE SUPABASE -->
+      <div id="atab-push" class="hidden atab-panel bg-white rounded-3xl border border-sky-200 p-5 sm:p-6 space-y-5">
+        <div id="admin-supabase-push-container" class="space-y-5"></div>
       </div>
         </div>
       </div>
@@ -840,11 +925,15 @@
   <!-- Modal 4: Layar Terkunci -->
   <div id="modal-exam-locked" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl text-center border-2 border-rose-500">
+      <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-black">🔒</div>
       <h3 class="text-xl font-black text-rose-700">Layar Ujian Terkunci</h3>
-      <p class="text-xs text-slate-600 font-bold">Batas pelanggaran tercapai. Silakan angkat tangan dan lapor kepada Bapak/Ibu Guru atau Pengawas untuk membuka kunci.</p>
+      <p class="text-xs text-slate-600 font-bold leading-relaxed">Batas pelanggaran tercapai. Silakan angkat tangan dan lapor kepada Bapak/Ibu Guru atau Pengawas untuk membuka kunci melalui menu Log Pelanggaran.</p>
       <div class="p-3 rounded-2xl bg-rose-50 text-rose-800 text-xs font-black">
-        Otomatis dikumpulkan dalam: <span id="lock-countdown-sec">30</span> detik
+        Otomatis dikumpulkan dalam: <span id="lock-countdown-sec">60</span> detik
       </div>
+      <button type="button" onclick="checkIfSessionUnlocked(true)" class="w-full py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition">
+        Cek Status Buka Kunci
+      </button>
     </div>
   </div>
 
@@ -1236,6 +1325,18 @@
     </div>
   </div>
 
+  <!-- Modal 18: Konfirmasi Bersihkan Log Pelanggaran -->
+  <div id="modal-clear-violations" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl text-center">
+      <h3 class="text-lg font-black text-rose-700">Bersihkan Log Pelanggaran?</h3>
+      <p id="clear-violations-desc" class="text-xs text-slate-600 font-bold leading-relaxed"></p>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('modal-clear-violations')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
+        <button id="btn-confirm-clear-violations" type="button" onclick="confirmClearViolations()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm">Ya, Hapus Log</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. BACKEND SUPABASE API STATE (CREDENTIALS KEPT SERVER-SIDE)
@@ -1447,9 +1548,14 @@
       violationCount: 0,
       lastViolationTs: 0,
       lockCountdownInterval: null,
+      lockPollInterval: null,
+      pendingClearViolationsTarget: null,
       lastSupabasePull: null,
       supabasePullHistory: [],
-      isPullingSupabase: false
+      isPullingSupabase: false,
+      lastSupabasePush: null,
+      supabasePushHistory: [],
+      isPushingSupabase: false
     };
 
     function persistLocalState() {
@@ -2101,6 +2207,257 @@
       targets.forEach((el) => {
         el.innerHTML = html;
       });
+      renderSupabasePushPanels();
+    }
+
+    async function pushDataToSupabase(table = 'all', notify = true) {
+      if (state.isPushingSupabase) return;
+
+      if (!isSupabaseMode) {
+        await initSupabaseConnection();
+      }
+
+      if (!isSupabaseMode) {
+        if (notify) showToast('Supabase belum terhubung. Periksa konfigurasi server atau schema database.', 'warning');
+        renderSupabasePushPanels();
+        return;
+      }
+
+      if (!authToken) {
+        if (notify) showToast('Sesi login cloud belum aktif. Silakan keluar lalu masuk kembali untuk mengirim data ke Supabase.', 'warning');
+        renderSupabasePushPanels();
+        return;
+      }
+
+      const tableLabels = {
+        all: 'Semua Tabel',
+        users: state.currentUser?.role === 'guru' ? 'Akun Siswa' : 'Akun Guru & Siswa',
+        questions: 'Bank Soal',
+        exams: 'Paket Ujian',
+        exam_sessions: 'Sesi & Nilai Ujian',
+        violation_logs: 'Log Pelanggaran'
+      };
+
+      const dataPayload = {};
+      if (table === 'all' || table === 'users') {
+        dataPayload.users =
+          state.currentUser?.role === 'guru'
+            ? state.users.filter((u) => u.role === 'siswa')
+            : state.users;
+      }
+      if (table === 'all' || table === 'questions') dataPayload.questions = state.questions;
+      if (table === 'all' || table === 'exams') dataPayload.exams = state.exams;
+      if (table === 'all' || table === 'exam_sessions') dataPayload.sessions = state.sessions;
+      if (table === 'all' || table === 'violation_logs') dataPayload.violationLogs = state.violationLogs;
+
+      state.isPushingSupabase = true;
+      renderSupabasePushPanels();
+
+      try {
+        const res = await fetch('/api/db/push', {
+          method: 'POST',
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ table, data: dataPayload })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(json.error || 'Gagal mengirim data ke Supabase');
+        }
+
+        const nowLabel = new Date(json.pushedAt || Date.now()).toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        const inserted = Number(json.totalInserted || 0);
+        const updated = Number(json.totalUpdated || 0);
+        const skipped = Number(json.totalSkipped || 0);
+        const sentTotal = inserted + updated;
+
+        state.lastSupabasePush = nowLabel;
+        state.supabasePushHistory.unshift({
+          time: nowLabel,
+          table: tableLabels[table] || table,
+          inserted,
+          updated,
+          skipped,
+          status: 'Berhasil'
+        });
+        state.supabasePushHistory = state.supabasePushHistory.slice(0, 8);
+
+        // Re-sync local IDs with Supabase after push
+        await pullDataFromSupabase(table, false);
+
+        if (notify) {
+          showToast(
+            `Berhasil mengirim ${sentTotal} data (${inserted} baru, ${updated} diperbarui) ke Supabase!`,
+            'success'
+          );
+        }
+      } catch (err) {
+        const nowLabel = new Date().toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        state.supabasePushHistory.unshift({
+          time: nowLabel,
+          table: tableLabels[table] || table,
+          inserted: 0,
+          updated: 0,
+          skipped: 0,
+          status: 'Gagal'
+        });
+        state.supabasePushHistory = state.supabasePushHistory.slice(0, 8);
+        if (notify) showToast(err.message || 'Gagal mengirim data ke Supabase.', 'error');
+      } finally {
+        state.isPushingSupabase = false;
+        renderSupabasePushPanels();
+      }
+    }
+
+    function renderSupabasePushPanels() {
+      const pushText = state.lastSupabasePush
+        ? `Terakhir dikirim: ${state.lastSupabasePush}`
+        : 'Belum dikirim manual';
+
+      const targets = [
+        document.getElementById('teacher-supabase-push-container'),
+        document.getElementById('admin-supabase-push-container')
+      ].filter(Boolean);
+
+      if (!targets.length) return;
+
+      const isGuru = state.currentUser?.role === 'guru';
+      const teachersCount = state.users.filter((u) => u.role === 'guru').length;
+      const studentsCount = state.users.filter((u) => u.role === 'siswa').length;
+      const pushing = state.isPushingSupabase;
+
+      const tables = [
+        {
+          key: 'users',
+          title: isGuru ? 'Akun Siswa' : 'Akun Guru & Siswa',
+          desc: isGuru
+            ? `${studentsCount} Siswa (hak akses Guru hanya mengirim akun siswa)`
+            : `${teachersCount} Guru • ${studentsCount} Siswa`,
+          count: isGuru ? studentsCount : state.users.length,
+          accent: 'bg-indigo-50 text-indigo-700 border-indigo-100'
+        },
+        {
+          key: 'questions',
+          title: 'Bank Soal',
+          desc: 'Seluruh soal PG, Uraian & gambar soal',
+          count: state.questions.length,
+          accent: 'bg-sky-50 text-sky-700 border-sky-100'
+        },
+        {
+          key: 'exams',
+          title: 'Paket Ujian & Token',
+          desc: `${state.exams.filter((ex) => isExamPackageActive(ex)).length} Paket Aktif`,
+          count: state.exams.length,
+          accent: 'bg-amber-50 text-amber-800 border-amber-100'
+        },
+        {
+          key: 'exam_sessions',
+          title: 'Sesi & Nilai Ujian',
+          desc: `${state.sessions.filter((s) => s.status === 'submitted').length} Selesai`,
+          count: state.sessions.length,
+          accent: 'bg-emerald-50 text-emerald-700 border-emerald-100'
+        },
+        {
+          key: 'violation_logs',
+          title: 'Log Pelanggaran',
+          desc: 'Catatan anti-curang siswa',
+          count: state.violationLogs.length,
+          accent: 'bg-rose-50 text-rose-700 border-rose-100'
+        }
+      ];
+
+      const historyHtml = state.supabasePushHistory.length
+        ? `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-black text-slate-600 uppercase border-b border-slate-200">
+                  <th class="py-2 px-3">Waktu</th>
+                  <th class="py-2 px-3">Tabel Tujuan</th>
+                  <th class="py-2 px-3">Baru / Diperbarui</th>
+                  <th class="py-2 px-3">Dilewati</th>
+                  <th class="py-2 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.supabasePushHistory
+                  .map(
+                    (h) => `
+                  <tr class="border-b border-slate-100 text-xs font-bold">
+                    <td class="py-2 px-3 font-mono text-slate-600">${escapeHtml(h.time)}</td>
+                    <td class="py-2 px-3 text-slate-900">${escapeHtml(h.table)}</td>
+                    <td class="py-2 px-3 font-black text-indigo-700">${Number(h.inserted)} baru • ${Number(h.updated)} diperbarui</td>
+                    <td class="py-2 px-3 text-slate-500">${Number(h.skipped)}</td>
+                    <td class="py-2 px-3">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${
+                        h.status === 'Berhasil' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                      }">${escapeHtml(h.status)}</span>
+                    </td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `
+        : `<p class="text-xs font-bold text-slate-400">Belum ada riwayat pengiriman data pada sesi ini. Klik tombol "Kirim Semua Data ke Supabase" di atas.</p>`;
+
+      const html = `
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-lg font-black text-slate-900">Kirim Data ke Supabase</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${
+                isSupabaseMode ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
+              }">${isSupabaseMode ? '● Terhubung ke Supabase' : '○ Mode Lokal'}</span>
+            </div>
+            <p class="text-xs text-slate-500 font-semibold mt-0.5">
+              Unggah &amp; sinkronkan data lokal aplikasi ke database Supabase secara aman tanpa duplikasi (${escapeHtml(pushText)}).
+            </p>
+          </div>
+          <button type="button" ${pushing ? 'disabled' : ''} onclick="pushDataToSupabase('all')" class="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-black text-xs shadow-sm transition">
+            ${pushing ? 'Mengirim Data...' : 'Kirim Semua Data ke Supabase'}
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+          ${tables
+            .map(
+              (t) => `
+            <div class="p-4 rounded-2xl border ${t.accent} flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-black text-slate-900">${escapeHtml(t.title)}</div>
+                  <div class="text-[11px] font-semibold text-slate-600 mt-0.5">${escapeHtml(t.desc)}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-white text-slate-900 text-sm font-black shadow-sm">${t.count}</span>
+              </div>
+              <button type="button" ${pushing ? 'disabled' : ''} onclick="pushDataToSupabase('${t.key}')" class="w-full py-2 rounded-xl bg-white hover:bg-slate-50 disabled:opacity-50 text-indigo-800 border border-indigo-200 font-black text-xs transition">
+                ${pushing ? 'Mengirim...' : `Kirim ${escapeHtml(t.title)}`}
+              </button>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="space-y-2.5 pt-2">
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-500">Riwayat Pengiriman Data Sesi Ini</h4>
+          ${historyHtml}
+        </div>
+      `;
+
+      targets.forEach((el) => {
+        el.innerHTML = html;
+      });
     }
 
     function toggleLeftSidebar(scope) {
@@ -2644,13 +3001,16 @@
         }
         state.sessions.unshift(sessionObj);
       } else {
-        sessionObj.status = 'in_progress';
         sessionObj.answers = { ...state.answers };
         sessionObj.flags = { ...state.flags };
       }
 
       state.activeSession = sessionObj;
       persistLocalState();
+
+      if (sessionObj.status === 'locked') {
+        state.isLocked = true;
+      }
 
       const info = resolveTeacherAndProctorForStudent(user.class_name);
       document.getElementById('exam-header-subject').textContent = targetExam.subject;
@@ -2673,6 +3033,9 @@
       startExamTimers();
       startAntiCheatListeners();
       saveExamCheckpoint();
+      if (state.isLocked) {
+        startExamLockModal(60);
+      }
     }
 
     // =========================================================================
@@ -2897,6 +3260,10 @@
         clearInterval(state.lockCountdownInterval);
         state.lockCountdownInterval = null;
       }
+      if (state.lockPollInterval) {
+        clearInterval(state.lockPollInterval);
+        state.lockPollInterval = null;
+      }
     }
 
     function openFinishConfirmModal() {
@@ -3061,33 +3428,119 @@
       state.violationLogs.unshift(logEntry);
       persistLocalState();
 
-      if (isSupabaseMode && supabaseClient) {
+      if (isSupabaseMode && authToken) {
         const { id, ...dbLog } = logEntry;
-        sbInsertSafe('violation_logs', dbLog, false);
+        const { data } = await sbInsertSafe('violation_logs', dbLog, true);
+        if (data && data.id) {
+          logEntry.id = data.id;
+          persistLocalState();
+        }
       }
 
       if (shouldLock) {
         state.isLocked = true;
         if (state.activeSession) {
           state.activeSession.status = 'locked';
-          if (isSupabaseMode && supabaseClient && state.activeSession.id) {
-            sbUpdateSafe('exam_sessions', { status: 'locked' }, 'id', state.activeSession.id);
+          const sIdx = state.sessions.findIndex((s) => Number(s.id) === Number(state.activeSession.id));
+          if (sIdx !== -1) state.sessions[sIdx].status = 'locked';
+          persistLocalState();
+          if (isSupabaseMode && authToken && state.activeSession.id) {
+            await sbUpdateSafe('exam_sessions', { status: 'locked' }, 'id', state.activeSession.id);
           }
         }
-        let secLeft = 30;
-        document.getElementById('lock-countdown-sec').textContent = secLeft;
-        openModal('modal-exam-locked');
-        state.lockCountdownInterval = setInterval(() => {
-          secLeft -= 1;
-          document.getElementById('lock-countdown-sec').textContent = secLeft;
-          if (secLeft <= 0) {
-            submitExamNow(true);
-          }
-        }, 1000);
+        startExamLockModal(60);
       } else {
         document.getElementById('violation-warning-text').textContent =
           `Terdeteksi "${reason}". Ini adalah peringatan ke-${state.violationCount} dari ${maxViol}. Tetap di layar ujian ya!`;
         openModal('modal-violation-warning');
+      }
+    }
+
+    function startExamLockModal(initialSec = 60) {
+      if (state.lockCountdownInterval) {
+        clearInterval(state.lockCountdownInterval);
+        state.lockCountdownInterval = null;
+      }
+      if (state.lockPollInterval) {
+        clearInterval(state.lockPollInterval);
+        state.lockPollInterval = null;
+      }
+      let secLeft = initialSec;
+      const secEl = document.getElementById('lock-countdown-sec');
+      if (secEl) secEl.textContent = secLeft;
+      openModal('modal-exam-locked');
+
+      state.lockCountdownInterval = setInterval(() => {
+        if (!state.isLocked) {
+          clearInterval(state.lockCountdownInterval);
+          state.lockCountdownInterval = null;
+          return;
+        }
+        secLeft -= 1;
+        if (secEl) secEl.textContent = Math.max(0, secLeft);
+        if (secLeft <= 0) {
+          submitExamNow(true);
+        }
+      }, 1000);
+
+      state.lockPollInterval = setInterval(() => {
+        if (!state.isLocked) {
+          clearInterval(state.lockPollInterval);
+          state.lockPollInterval = null;
+          return;
+        }
+        checkIfSessionUnlocked(false);
+      }, 3000);
+    }
+
+    async function checkIfSessionUnlocked(notifyIfStillLocked = false) {
+      if (!state.isLocked || !state.activeSession) return;
+      let latestSess = null;
+
+      if (isSupabaseMode && authToken) {
+        try {
+          const res = await fetch('/api/db/sync?table=exam_sessions', {
+            headers: getAuthHeaders()
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.sessions)) {
+              state.sessions = data.sessions;
+              latestSess = data.sessions.find((s) => Number(s.id) === Number(state.activeSession.id));
+            }
+          }
+        } catch (_err) {}
+      } else {
+        const storedSessions = getStoredJson('cbt_sd_sessions', state.sessions);
+        latestSess = storedSessions.find((s) => Number(s.id) === Number(state.activeSession.id));
+      }
+
+      if (!latestSess) {
+        if (notifyIfStillLocked) showToast('Layar masih terkunci. Tunggu Bapak/Ibu Guru membuka kunci.', 'warning');
+        return;
+      }
+
+      if (latestSess.status === 'in_progress') {
+        state.isLocked = false;
+        state.violationCount = 0;
+        state.lastViolationTs = Date.now();
+        state.activeSession.status = 'in_progress';
+        if (state.lockCountdownInterval) {
+          clearInterval(state.lockCountdownInterval);
+          state.lockCountdownInterval = null;
+        }
+        if (state.lockPollInterval) {
+          clearInterval(state.lockPollInterval);
+          state.lockPollInterval = null;
+        }
+        closeModal('modal-exam-locked');
+        saveExamCheckpoint();
+        showToast('Kunci ujian telah dibuka oleh Guru/Pengawas. Silakan lanjutkan ujian!', 'success');
+      } else if (latestSess.status === 'submitted') {
+        showToast('Ujian telah diselesaikan oleh pengawas.', 'info');
+        await submitExamNow(true);
+      } else if (notifyIfStillLocked) {
+        showToast('Layar ujian masih terkunci. Minta Guru/Admin klik "Buka Kunci" di menu Log Pelanggaran.', 'warning');
       }
     }
 
@@ -3120,28 +3573,39 @@
       document.querySelectorAll('.ttab-panel').forEach((p) => p.classList.add('hidden'));
       document.querySelectorAll('.ttab-btn').forEach((b) => {
         const isSupabaseBtn = b.id === 'ttab-btn-supabase';
+        const isPushBtn = b.id === 'ttab-btn-push';
         b.className = isSupabaseBtn
           ? 'ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition'
+          : isPushBtn
+          ? 'ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-indigo-700 hover:bg-indigo-50 text-left transition'
           : 'ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition';
         const numBadge = b.querySelector('span');
         if (numBadge) {
           numBadge.className = isSupabaseBtn
-            ? 'w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]'
-            : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]';
+            ? 'w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0'
+            : isPushBtn
+            ? 'w-5 h-5 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] shrink-0'
+            : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0';
         }
       });
       const panel = document.getElementById(`ttab-${tabName}`);
       const btn = document.getElementById(`ttab-btn-${tabName}`);
       if (panel) panel.classList.remove('hidden');
       if (btn) {
-        const activeBg = tabName === 'supabase' ? 'bg-emerald-600' : 'bg-sky-500';
+        const activeBg =
+          tabName === 'supabase' ? 'bg-emerald-600' : tabName === 'push' ? 'bg-indigo-600' : 'bg-sky-500';
         btn.className = `ttab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black ${activeBg} text-white shadow-sm text-left transition`;
         const numBadge = btn.querySelector('span');
         if (numBadge) {
-          numBadge.className = 'w-5 h-5 rounded-lg bg-white/20 text-white flex items-center justify-center text-[11px]';
+          numBadge.className = 'w-5 h-5 rounded-lg bg-white/20 text-white flex items-center justify-center text-[11px] shrink-0';
         }
       }
+      if (tabName === 'violations') {
+        renderViolationsTab();
+        if (isSupabaseMode && authToken) refreshViolationsFromCloud(false);
+      }
       if (tabName === 'supabase') renderSupabasePullPanels();
+      if (tabName === 'push') renderSupabasePushPanels();
       const sidebar = document.getElementById('teacher-sidebar');
       if (sidebar && window.innerWidth < 1024) sidebar.classList.add('hidden');
     }
@@ -4089,10 +4553,23 @@
     async function unlockStudentSession(sessionId) {
       const sess = state.sessions.find((s) => Number(s.id) === Number(sessionId));
       if (!sess) return;
-      sess.status = 'in_progress';
-      if (isSupabaseMode && supabaseClient) {
-        await sbUpdateSafe('exam_sessions', { status: 'in_progress' }, 'id', sessionId);
+      if (isSupabaseMode && authToken) {
+        const { error } = await sbUpdateSafe('exam_sessions', { status: 'in_progress' }, 'id', sessionId);
+        if (error) {
+          showToast(`Gagal membuka kunci di server: ${error.message || 'Coba lagi'}`, 'error');
+          return;
+        }
       }
+      sess.status = 'in_progress';
+      // Reset local checkpoint violation count if stored on the same browser
+      try {
+        const cpKey = getCheckpointKey(sess.student_nisn, sess.exam_id);
+        const cp = getStoredJson(cpKey, null);
+        if (cp) {
+          cp.violationCount = 0;
+          setStoredJson(cpKey, cp);
+        }
+      } catch (_err) {}
       persistLocalState();
       renderLiveMonitoring('teacher');
       renderLiveMonitoring('admin');
@@ -4103,14 +4580,20 @@
     async function forceSubmitStudentSession(sessionId) {
       const sess = state.sessions.find((s) => Number(s.id) === Number(sessionId));
       if (!sess) return;
-      sess.status = 'submitted';
-      sess.finished_at = new Date().toISOString();
-      if (isSupabaseMode && supabaseClient) {
-        await sbUpdateSafe('exam_sessions', { status: 'submitted', finished_at: sess.finished_at }, 'id', sessionId);
+      const finishedAt = new Date().toISOString();
+      if (isSupabaseMode && authToken) {
+        const { error } = await sbUpdateSafe('exam_sessions', { status: 'submitted', finished_at: finishedAt }, 'id', sessionId);
+        if (error) {
+          showToast(`Gagal menyelesaikan ujian di server: ${error.message || 'Coba lagi'}`, 'error');
+          return;
+        }
       }
+      sess.status = 'submitted';
+      sess.finished_at = finishedAt;
       persistLocalState();
       renderLiveMonitoring('teacher');
       renderLiveMonitoring('admin');
+      renderViolationsTab();
       showToast(`Ujian ${sess.student_name} diselesaikan oleh pengawas.`, 'info');
     }
 
@@ -4327,30 +4810,177 @@
       }
     }
 
-    // --- TAB 5: LOG PELANGGARAN ---
+    // --- TAB 5: LOG PELANGGARAN (GURU & ADMIN) ---
+    function formatViolationTime(isoStr) {
+      if (!isoStr) return '-';
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return String(isoStr);
+      return d.toLocaleString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function updateViolationSidebarBadges() {
+      const lockedCount = state.sessions.filter((s) => s.status === 'locked').length;
+      const totalBadge = lockedCount > 0 ? lockedCount : state.violationLogs.length;
+      ['teacher-violations-badge', 'admin-violations-badge'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (totalBadge > 0) {
+          el.textContent = lockedCount > 0 ? `${lockedCount} Terkunci` : String(totalBadge);
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function getFilteredViolationLogs(scope = 'teacher') {
+      const prefix = scope === 'admin' ? 'admin' : 'teacher';
+      const searchVal = String(document.getElementById(`${prefix}-viol-search`)?.value || '').trim().toLowerCase();
+      const classVal = document.getElementById(`${prefix}-viol-filter-class`)?.value || 'all';
+      const examVal = document.getElementById(`${prefix}-viol-filter-exam`)?.value || 'all';
+
+      return state.violationLogs.filter((v) => {
+        const matchSearch =
+          !searchVal ||
+          String(v.student_name || '').toLowerCase().includes(searchVal) ||
+          String(v.student_nisn || '').toLowerCase().includes(searchVal) ||
+          String(v.violation_type || '').toLowerCase().includes(searchVal);
+        const matchClass = classVal === 'all' || String(v.class_name || '') === classVal;
+        const matchExam =
+          examVal === 'all' ||
+          String(v.exam_id || '') === examVal ||
+          String(v.exam_title || '') === examVal;
+        return matchSearch && matchClass && matchExam;
+      });
+    }
+
     function renderViolationsTab() {
-      const lockedPanel = document.getElementById('locked-sessions-panel');
-      const lockedList = state.sessions.filter((s) => s.status === 'locked');
-      if (lockedList.length) {
-        lockedPanel.innerHTML = lockedList
-          .map(
-            (s) => `
-            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-3">
-              <div class="text-xs font-bold text-rose-900">
-                <span class="font-black">${escapeHtml(s.student_name)}</span> (Kelas ${escapeHtml(s.class_name)}) — Layar Ujian Terkunci
-              </div>
-              <button type="button" onclick="unlockStudentSession(${s.id})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">Buka Kunci (Unlock)</button>
-            </div>
-          `
-          )
-          .join('');
-      } else {
-        lockedPanel.innerHTML = '';
+      updateViolationSidebarBadges();
+      renderViolationsPanel('teacher');
+      renderViolationsPanel('admin');
+    }
+
+    function renderViolationsPanel(scope = 'teacher') {
+      const isAdmin = scope === 'admin';
+      const prefix = isAdmin ? 'admin' : 'teacher';
+      const summaryEl = document.getElementById(`${prefix}-violations-summary`);
+      const lockedPanel = document.getElementById(isAdmin ? 'admin-locked-sessions-panel' : 'locked-sessions-panel');
+      const tableEl = document.getElementById(isAdmin ? 'admin-violation-logs-table' : 'violation-logs-table');
+      const classSel = document.getElementById(`${prefix}-viol-filter-class`);
+      const examSel = document.getElementById(`${prefix}-viol-filter-exam`);
+      if (!lockedPanel || !tableEl) return;
+
+      // Populate filter dropdowns while preserving current selection
+      if (classSel) {
+        const prevClass = classSel.value || 'all';
+        const classes = Array.from(
+          new Set([
+            ...state.violationLogs.map((v) => v.class_name).filter(Boolean),
+            ...state.sessions.filter((s) => s.status === 'locked').map((s) => s.class_name).filter(Boolean)
+          ])
+        ).sort();
+        classSel.innerHTML =
+          `<option value="all">Semua Kelas</option>` +
+          classes.map((c) => `<option value="${escapeHtml(c)}">Kelas ${escapeHtml(c)}</option>`).join('');
+        if (prevClass === 'all' || classes.includes(prevClass)) classSel.value = prevClass;
       }
 
-      const tableEl = document.getElementById('violation-logs-table');
-      if (!state.violationLogs.length) {
-        tableEl.innerHTML = `<p class="text-xs text-slate-500 font-bold text-center py-6">Belum ada catatan pelanggaran siswa.</p>`;
+      if (examSel) {
+        const prevExam = examSel.value || 'all';
+        const examMap = new Map();
+        state.violationLogs.forEach((v) => {
+          const key = v.exam_id ? String(v.exam_id) : String(v.exam_title || '');
+          if (key && !examMap.has(key)) {
+            const matched = state.exams.find((e) => String(e.id) === key);
+            examMap.set(key, v.exam_title || matched?.title || `Paket #${key}`);
+          }
+        });
+        examSel.innerHTML =
+          `<option value="all">Semua Paket Ujian</option>` +
+          Array.from(examMap.entries())
+            .map(([k, label]) => `<option value="${escapeHtml(k)}">${escapeHtml(label)}</option>`)
+            .join('');
+        if (prevExam === 'all' || examMap.has(prevExam)) examSel.value = prevExam;
+      }
+
+      const lockedList = state.sessions.filter((s) => s.status === 'locked');
+      const filteredLogs = getFilteredViolationLogs(scope);
+      const uniqueStudents = new Set(state.violationLogs.map((v) => v.student_nisn || v.student_name).filter(Boolean)).size;
+      const warningCount = state.violationLogs.filter((v) => !String(v.action_taken || '').toLowerCase().includes('dikunci')).length;
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="text-[11px] font-bold text-rose-700">Layar Terkunci</div>
+            <div class="text-2xl font-black text-rose-800">${lockedList.length}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-[11px] font-bold text-amber-700">Total Pelanggaran</div>
+            <div class="text-2xl font-black text-amber-800">${state.violationLogs.length}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+            <div class="text-[11px] font-bold text-sky-700">Peringatan</div>
+            <div class="text-2xl font-black text-sky-800">${warningCount}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-600">Siswa Terdampak</div>
+            <div class="text-2xl font-black text-slate-800">${uniqueStudents}</div>
+          </div>
+        `;
+      }
+
+      if (lockedList.length) {
+        lockedPanel.innerHTML = lockedList
+          .map((s) => {
+            const ex = state.exams.find((e) => String(e.id) === String(s.exam_id));
+            return `
+              <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs font-bold text-rose-900 space-y-0.5">
+                  <div>
+                    <span class="font-black">${escapeHtml(s.student_name)}</span>
+                    <span class="text-rose-700">(${escapeHtml(s.student_nisn || '-')} • Kelas ${escapeHtml(s.class_name || '-')})</span>
+                  </div>
+                  <div class="text-[11px] text-rose-700 font-semibold">
+                    Paket: ${escapeHtml(ex?.title || '-')} — Layar ujian sedang terkunci menunggu tindakan pengawas.
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="unlockStudentSession(${Number(s.id)})" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition">
+                    Buka Kunci (Unlock)
+                  </button>
+                  <button type="button" onclick="forceSubmitStudentSession(${Number(s.id)})" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs transition">
+                    Selesaikan Paksa
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      } else {
+        lockedPanel.innerHTML = `
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
+            Tidak ada layar ujian siswa yang sedang terkunci saat ini.
+          </div>
+        `;
+      }
+
+      if (!filteredLogs.length) {
+        tableEl.innerHTML = `
+          <div class="p-8 text-center rounded-2xl border-2 border-dashed border-slate-200 space-y-1.5">
+            <p class="text-xs font-black text-slate-600">${
+              state.violationLogs.length
+                ? 'Tidak ada catatan pelanggaran yang cocok dengan filter pencarian.'
+                : 'Belum ada catatan pelanggaran siswa.'
+            }</p>
+            <p class="text-[11px] font-semibold text-slate-400">Pelanggaran akan tercatat otomatis jika siswa berpindah tab atau keluar dari layar ujian.</p>
+          </div>
+        `;
         return;
       }
 
@@ -4358,28 +4988,173 @@
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-slate-50 text-[11px] font-black text-slate-600 uppercase border-b border-slate-200">
+              <th class="py-2.5 px-3">Waktu</th>
               <th class="py-2.5 px-3">Siswa</th>
-              <th class="py-2.5 px-3">Ujian</th>
+              <th class="py-2.5 px-3">Paket Ujian</th>
               <th class="py-2.5 px-3">Jenis Pelanggaran</th>
               <th class="py-2.5 px-3">Tindakan</th>
+              <th class="py-2.5 px-3">Aksi</th>
             </tr>
           </thead>
           <tbody>
-            ${state.violationLogs
-              .map(
-                (v) => `
-                <tr class="border-b border-slate-100 text-xs font-bold">
-                  <td class="py-2.5 px-3">${escapeHtml(v.student_name)} (${escapeHtml(v.class_name || '-')})</td>
-                  <td class="py-2.5 px-3">${escapeHtml(v.exam_title || '-')}</td>
-                  <td class="py-2.5 px-3 text-rose-700">${escapeHtml(v.violation_type)}</td>
-                  <td class="py-2.5 px-3">${escapeHtml(v.action_taken)}</td>
-                </tr>
-              `
-              )
+            ${filteredLogs
+              .map((v) => {
+                const isLockAction = String(v.action_taken || '').toLowerCase().includes('dikunci');
+                return `
+                  <tr class="border-b border-slate-100 text-xs font-bold hover:bg-slate-50/70">
+                    <td class="py-2.5 px-3 whitespace-nowrap text-[11px] text-slate-500">${escapeHtml(formatViolationTime(v.occurred_at))}</td>
+                    <td class="py-2.5 px-3">
+                      <div class="font-black text-slate-900">${escapeHtml(v.student_name || '-')}</div>
+                      <div class="text-[11px] text-slate-500">NISN: ${escapeHtml(v.student_nisn || '-')} • Kelas ${escapeHtml(v.class_name || '-')}</div>
+                    </td>
+                    <td class="py-2.5 px-3 text-slate-700">${escapeHtml(v.exam_title || '-')}</td>
+                    <td class="py-2.5 px-3">
+                      <div class="text-rose-700 font-extrabold">${escapeHtml(v.violation_type || '-')}</div>
+                      <div class="text-[11px] text-slate-500">Pelanggaran ke-${Number(v.violation_count || 1)}</div>
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-black ${
+                        isLockAction ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
+                      }">
+                        ${escapeHtml(v.action_taken || '-')}
+                      </span>
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <button type="button" onclick="deleteViolationLog(${Number(v.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[11px] transition">
+                        Hapus
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              })
               .join('')}
           </tbody>
         </table>
       `;
+    }
+
+    async function refreshViolationsFromCloud(notify = true) {
+      if (!isSupabaseMode || !authToken) {
+        state.sessions = getStoredJson('cbt_sd_sessions', state.sessions);
+        state.violationLogs = getStoredJson('cbt_sd_violations', state.violationLogs);
+        renderViolationsTab();
+        if (notify) showToast(`Log pelanggaran dimuat ulang (${state.violationLogs.length} catatan lokal).`, 'info');
+        return;
+      }
+
+      try {
+        const [vRes, sRes] = await Promise.all([
+          fetch('/api/db/sync?table=violation_logs', { headers: getAuthHeaders() }),
+          fetch('/api/db/sync?table=exam_sessions', { headers: getAuthHeaders() })
+        ]);
+        if (!vRes.ok || !sRes.ok) {
+          throw new Error('Gagal memuat log pelanggaran dari server.');
+        }
+        const [vData, sData] = await Promise.all([vRes.json(), sRes.json()]);
+        if (Array.isArray(vData.violationLogs)) state.violationLogs = vData.violationLogs;
+        if (Array.isArray(sData.sessions)) state.sessions = sData.sessions;
+        persistLocalState();
+        renderViolationsTab();
+        renderLiveMonitoring('teacher');
+        renderLiveMonitoring('admin');
+        if (notify) {
+          const lockedCount = state.sessions.filter((s) => s.status === 'locked').length;
+          showToast(
+            `Log pelanggaran diperbarui: ${state.violationLogs.length} catatan, ${lockedCount} sesi terkunci.`,
+            'success'
+          );
+        }
+      } catch (err) {
+        renderViolationsTab();
+        if (notify) showToast(err?.message || 'Gagal memuat ulang log pelanggaran.', 'error');
+      }
+    }
+
+    async function deleteViolationLog(logId) {
+      const target = state.violationLogs.find((v) => Number(v.id) === Number(logId));
+      if (!target) return;
+      if (isSupabaseMode && authToken) {
+        const { error } = await sbDeleteSafe('violation_logs', Number(logId));
+        if (error) {
+          showToast(`Gagal menghapus log dari server: ${error.message || 'Coba lagi'}`, 'error');
+          return;
+        }
+      }
+      state.violationLogs = state.violationLogs.filter((v) => Number(v.id) !== Number(logId));
+      persistLocalState();
+      renderViolationsTab();
+      showToast('Catatan pelanggaran berhasil dihapus.', 'info');
+    }
+
+    function openClearViolationsModal(scope = 'teacher') {
+      const targets = getFilteredViolationLogs(scope);
+      if (!targets.length) {
+        showToast('Tidak ada log pelanggaran untuk dibersihkan.', 'warning');
+        return;
+      }
+      state.pendingClearViolationsTarget = { scope, ids: targets.map((v) => Number(v.id)) };
+      document.getElementById('clear-violations-desc').textContent =
+        `Hapus ${targets.length} catatan log pelanggaran yang sedang tampil? Tindakan ini tidak dapat dibatalkan.`;
+      openModal('modal-clear-violations');
+    }
+
+    async function confirmClearViolations() {
+      const pending = state.pendingClearViolationsTarget;
+      if (!pending || !pending.ids.length) return;
+      const btn = document.getElementById('btn-confirm-clear-violations');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Menghapus...';
+      }
+      try {
+        const deletedSet = new Set();
+        for (const id of pending.ids) {
+          if (isSupabaseMode && authToken) {
+            const { error } = await sbDeleteSafe('violation_logs', id);
+            if (error) continue;
+          }
+          deletedSet.add(Number(id));
+        }
+        state.violationLogs = state.violationLogs.filter((v) => !deletedSet.has(Number(v.id)));
+        state.pendingClearViolationsTarget = null;
+        persistLocalState();
+        closeModal('modal-clear-violations');
+        renderViolationsTab();
+        showToast(`Berhasil membersihkan ${deletedSet.size} catatan pelanggaran.`, 'success');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Ya, Hapus Log';
+        }
+      }
+    }
+
+    function exportViolationsExcel(scope = 'teacher') {
+      if (!window.XLSX) {
+        showToast('Pustaka Excel belum siap.', 'warning');
+        return;
+      }
+      const logs = getFilteredViolationLogs(scope);
+      if (!logs.length) {
+        showToast('Belum ada data log pelanggaran untuk diunduh.', 'warning');
+        return;
+      }
+      const rows = logs.map((v, idx) => ({
+        No: idx + 1,
+        Waktu: formatViolationTime(v.occurred_at),
+        NISN: v.student_nisn || '-',
+        Nama_Siswa: v.student_name || '-',
+        Kelas: v.class_name || '-',
+        Paket_Ujian: v.exam_title || '-',
+        Jenis_Pelanggaran: v.violation_type || '-',
+        Pelanggaran_Ke: Number(v.violation_count || 1),
+        Tindakan: v.action_taken || '-'
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Log_Pelanggaran');
+      XLSX.writeFile(wb, `Log_Pelanggaran_Aplikasi_Ujian_SD_Kreasi.xlsx`);
+      showToast(`Berhasil mengunduh ${rows.length} log pelanggaran ke Excel!`, 'success');
     }
 
     // --- TAB 6: KARTU PESERTA & IMPORT SISWA MASSAL ---
@@ -4858,6 +5633,7 @@
       document.getElementById('pol-min-submit-minutes').value = Number(pol.minSubmitMinutes || 0);
       document.getElementById('pol-max-violations').value = Number(pol.maxViolations ?? 3);
       document.getElementById('pol-allow-teacher-override').checked = pol.allowTeacherOverride !== false;
+      renderViolationsTab();
       renderSupabasePullPanels();
     }
 
@@ -5100,27 +5876,38 @@
       document.querySelectorAll('.atab-panel').forEach((p) => p.classList.add('hidden'));
       document.querySelectorAll('.atab-btn').forEach((b) => {
         const isSupabaseBtn = b.id === 'atab-btn-supabase';
+        const isPushBtn = b.id === 'atab-btn-push';
         b.className = isSupabaseBtn
           ? 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-700 hover:bg-emerald-50 text-left transition'
+          : isPushBtn
+          ? 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-sky-700 hover:bg-sky-50 text-left transition'
           : 'atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-slate-600 hover:bg-slate-50 text-left transition';
         const numBadge = b.querySelector('span');
         if (numBadge) {
           numBadge.className = isSupabaseBtn
-            ? 'w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]'
-            : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px]';
+            ? 'w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] shrink-0'
+            : isPushBtn
+            ? 'w-5 h-5 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-[11px] shrink-0'
+            : 'w-5 h-5 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[11px] shrink-0';
         }
       });
       document.getElementById(`atab-${tabName}`)?.classList.remove('hidden');
       const btn = document.getElementById(`atab-btn-${tabName}`);
       if (btn) {
-        const activeBg = tabName === 'supabase' ? 'bg-emerald-600' : 'bg-indigo-600';
+        const activeBg =
+          tabName === 'supabase' ? 'bg-emerald-600' : tabName === 'push' ? 'bg-sky-600' : 'bg-indigo-600';
         btn.className = `atab-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-black ${activeBg} text-white shadow-sm text-left transition`;
         const numBadge = btn.querySelector('span');
         if (numBadge) {
-          numBadge.className = 'w-5 h-5 rounded-lg bg-white/20 text-white flex items-center justify-center text-[11px]';
+          numBadge.className = 'w-5 h-5 rounded-lg bg-white/20 text-white flex items-center justify-center text-[11px] shrink-0';
         }
       }
+      if (tabName === 'violations') {
+        renderViolationsTab();
+        if (isSupabaseMode && authToken) refreshViolationsFromCloud(false);
+      }
       if (tabName === 'supabase') renderSupabasePullPanels();
+      if (tabName === 'push') renderSupabasePushPanels();
       const sidebar = document.getElementById('admin-sidebar');
       if (sidebar && window.innerWidth < 1024) sidebar.classList.add('hidden');
     }
@@ -5284,7 +6071,67 @@
       if (state.isExamActive) saveExamCheckpoint();
     });
 
+    let loginClockInterval = null;
+
+    function updateLoginClock() {
+      const clockEl = document.getElementById('login-clock-display');
+      const dateEl = document.getElementById('login-date-display');
+      const greetEl = document.getElementById('login-greeting-text');
+      const tzEl = document.getElementById('login-tz-display');
+      if (!clockEl || !dateEl) return;
+
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+      try {
+        dateEl.textContent = new Intl.DateTimeFormat('id-ID', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(now);
+      } catch (_err) {
+        dateEl.textContent = now.toDateString();
+      }
+
+      if (greetEl) {
+        const hour = now.getHours();
+        greetEl.textContent =
+          hour < 11
+            ? 'Selamat Pagi'
+            : hour < 15
+            ? 'Selamat Siang'
+            : hour < 18
+            ? 'Selamat Sore'
+            : 'Selamat Malam';
+      }
+
+      if (tzEl) {
+        try {
+          const offsetMin = -now.getTimezoneOffset();
+          if (offsetMin === 420) tzEl.textContent = 'WIB';
+          else if (offsetMin === 480) tzEl.textContent = 'WITA';
+          else if (offsetMin === 540) tzEl.textContent = 'WIT';
+          else {
+            const parts = new Intl.DateTimeFormat('id-ID', { timeZoneName: 'short' }).formatToParts(now);
+            const tzPart = parts.find((p) => p.type === 'timeZoneName')?.value;
+            tzEl.textContent = tzPart || 'WAKTU LOKAL';
+          }
+        } catch (_err) {
+          tzEl.textContent = 'WAKTU LOKAL';
+        }
+      }
+    }
+
+    function startLoginClock() {
+      updateLoginClock();
+      if (loginClockInterval) clearInterval(loginClockInterval);
+      loginClockInterval = setInterval(updateLoginClock, 1000);
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
+      startLoginClock();
       showView('view-login');
       await initSupabaseConnection();
 

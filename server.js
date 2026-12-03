@@ -462,6 +462,289 @@ app.get('/api/db/sync', requireAuth, async (req, res) => {
   }
 });
 
+app.post('/api/db/push', requireAuth, async (req, res) => {
+  if (!supabase) {
+    return res.status(503).json({ error: 'Supabase not configured' });
+  }
+
+  const role = req.authUser.role;
+  if (role !== 'guru' && role !== 'admin') {
+    return res.status(403).json({ error: 'Hanya Guru atau Admin yang dapat mengirim data ke Supabase.' });
+  }
+
+  const requestedTable = String(req.body?.table || 'all').trim();
+  if (requestedTable !== 'all' && !ALLOWED_TABLES.has(requestedTable)) {
+    return res.status(400).json({ error: 'Nama tabel tidak valid.' });
+  }
+
+  const inputData = req.body?.data && typeof req.body.data === 'object' ? req.body.data : {};
+  const MAX_ROWS_PER_TABLE = 500;
+  const pushAll = requestedTable === 'all';
+
+  const summary = {
+    users: { inserted: 0, updated: 0, skipped: 0 },
+    questions: { inserted: 0, updated: 0, skipped: 0 },
+    exams: { inserted: 0, updated: 0, skipped: 0 },
+    exam_sessions: { inserted: 0, updated: 0, skipped: 0 },
+    violation_logs: { inserted: 0, updated: 0, skipped: 0 }
+  };
+
+  try {
+    const [uExist, qExist, eExist, sExist, vExist] = await Promise.all([
+      supabase.from('users').select('id, identifier, role'),
+      supabase.from('questions').select('id'),
+      supabase.from('exams').select('id'),
+      supabase.from('exam_sessions').select('id'),
+      supabase.from('violation_logs').select('id')
+    ]);
+
+    const existingUsersByIdentifier = new Map();
+    const existingUserIds = new Set();
+    (uExist.data || []).forEach((u) => {
+      existingUsersByIdentifier.set(String(u.identifier), u);
+      existingUserIds.add(Number(u.id));
+    });
+    const existingQuestionIds = new Set((qExist.data || []).map((r) => Number(r.id)));
+    const existingExamIds = new Set((eExist.data || []).map((r) => Number(r.id)));
+    const existingSessionIds = new Set((sExist.data || []).map((r) => Number(r.id)));
+    const existingViolationIds = new Set((vExist.data || []).map((r) => Number(r.id)));
+
+    const userIdMap = new Map();
+    const questionIdMap = new Map();
+    const examIdMap = new Map();
+
+    // 1. Push Users
+    if (pushAll || requestedTable === 'users') {
+      const rows = Array.isArray(inputData.users) ? inputData.users.slice(0, MAX_ROWS_PER_TABLE) : [];
+      for (const raw of rows) {
+        const clean = pickAllowedFields('users', raw);
+        const identifier = String(clean?.identifier || '').trim();
+        const name = String(clean?.name || '').trim();
+        if (!clean || !identifier || !name) {
+          summary.users.skipped += 1;
+          continue;
+        }
+        const incomingRole = String(clean.role || 'siswa').trim();
+        if (!['admin', 'guru', 'siswa'].includes(incomingRole)) {
+          summary.users.skipped += 1;
+          continue;
+        }
+
+        const existing = existingUsersByIdentifier.get(identifier);
+        if (role === 'guru') {
+          if (incomingRole !== 'siswa' || (existing && existing.role !== 'siswa')) {
+            summary.users.skipped += 1;
+            continue;
+          }
+          clean.role = 'siswa';
+        } else {
+          clean.role = incomingRole;
+        }
+
+        const rawPwd = typeof clean.password === 'string' ? clean.password.trim() : '';
+        if (existing) {
+          const updatePayload = {
+            name: clean.name,
+            class_name: clean.class_name ?? '',
+            proctor_name: clean.proctor_name ?? '',
+            is_active: clean.is_active !== false
+          };
+          if (role === 'admin') updatePayload.role = clean.role;
+          if (rawPwd && !rawPwd.startsWith('scrypt$')) {
+            updatePayload.password = hashPassword(rawPwd);
+          }
+          const { error } = await sbUpdateSafe('users', updatePayload, 'id', existing.id);
+          if (error) {
+            summary.users.skipped += 1;
+          } else {
+            summary.users.updated += 1;
+            if (raw?.id !== undefined) userIdMap.set(String(raw.id), Number(existing.id));
+          }
+        } else {
+          if (!rawPwd || rawPwd.startsWith('scrypt$')) {
+            summary.users.skipped += 1;
+            continue;
+          }
+          const insertPayload = {
+            role: clean.role,
+            identifier,
+            password: hashPassword(rawPwd),
+            name,
+            class_name: clean.class_name ?? '',
+            proctor_name: clean.proctor_name ?? '',
+            is_active: clean.is_active !== false
+          };
+          const { data, error } = await sbInsertSafe('users', insertPayload, true);
+          if (error || !data?.id) {
+            summary.users.skipped += 1;
+          } else {
+            summary.users.inserted += 1;
+            existingUsersByIdentifier.set(identifier, { id: data.id, identifier, role: clean.role });
+            existingUserIds.add(Number(data.id));
+            if (raw?.id !== undefined) userIdMap.set(String(raw.id), Number(data.id));
+          }
+        }
+      }
+    }
+
+    // 2. Push Questions
+    if (pushAll || requestedTable === 'questions') {
+      const rows = Array.isArray(inputData.questions) ? inputData.questions.slice(0, MAX_ROWS_PER_TABLE) : [];
+      for (const raw of rows) {
+        const clean = pickAllowedFields('questions', raw);
+        if (!clean || !String(clean.question_text || '').trim() || !String(clean.subject || '').trim()) {
+          summary.questions.skipped += 1;
+          continue;
+        }
+        if (!isSafeImageUrl(clean.image_url)) {
+          summary.questions.skipped += 1;
+          continue;
+        }
+        const numId = parseNumericId(String(raw?.id ?? ''));
+        if (numId && existingQuestionIds.has(numId)) {
+          const { error } = await sbUpdateSafe('questions', clean, 'id', numId);
+          if (error) {
+            summary.questions.skipped += 1;
+          } else {
+            summary.questions.updated += 1;
+            questionIdMap.set(String(raw.id), numId);
+          }
+        } else {
+          const { data, error } = await sbInsertSafe('questions', clean, true);
+          if (error || !data?.id) {
+            summary.questions.skipped += 1;
+          } else {
+            summary.questions.inserted += 1;
+            existingQuestionIds.add(Number(data.id));
+            if (raw?.id !== undefined) questionIdMap.set(String(raw.id), Number(data.id));
+          }
+        }
+      }
+    }
+
+    // 3. Push Exams
+    if (pushAll || requestedTable === 'exams') {
+      const rows = Array.isArray(inputData.exams) ? inputData.exams.slice(0, MAX_ROWS_PER_TABLE) : [];
+      for (const raw of rows) {
+        const clean = pickAllowedFields('exams', raw);
+        if (!clean || !String(clean.title || '').trim() || !String(clean.subject || '').trim() || !String(clean.token || '').trim()) {
+          summary.exams.skipped += 1;
+          continue;
+        }
+        if (Array.isArray(clean.question_ids)) {
+          clean.question_ids = clean.question_ids.map((qid) => {
+            const mapped = questionIdMap.get(String(qid));
+            return mapped !== undefined ? mapped : qid;
+          });
+        }
+        const numId = parseNumericId(String(raw?.id ?? ''));
+        if (numId && existingExamIds.has(numId)) {
+          const { error } = await sbUpdateSafe('exams', clean, 'id', numId);
+          if (error) {
+            summary.exams.skipped += 1;
+          } else {
+            summary.exams.updated += 1;
+            examIdMap.set(String(raw.id), numId);
+          }
+        } else {
+          const { data, error } = await sbInsertSafe('exams', clean, true);
+          if (error || !data?.id) {
+            summary.exams.skipped += 1;
+          } else {
+            summary.exams.inserted += 1;
+            existingExamIds.add(Number(data.id));
+            if (raw?.id !== undefined) examIdMap.set(String(raw.id), Number(data.id));
+          }
+        }
+      }
+    }
+
+    // 4. Push Exam Sessions
+    if (pushAll || requestedTable === 'exam_sessions') {
+      const rows = Array.isArray(inputData.sessions) ? inputData.sessions.slice(0, MAX_ROWS_PER_TABLE) : [];
+      for (const raw of rows) {
+        const clean = pickAllowedFields('exam_sessions', raw);
+        const nisn = String(clean?.student_nisn || '').trim();
+        const sName = String(clean?.student_name || '').trim();
+        if (!clean || !nisn || !sName) {
+          summary.exam_sessions.skipped += 1;
+          continue;
+        }
+        if (clean.exam_id !== undefined && clean.exam_id !== null) {
+          const remappedExam = examIdMap.get(String(clean.exam_id)) ?? Number(clean.exam_id);
+          clean.exam_id = existingExamIds.has(Number(remappedExam)) ? Number(remappedExam) : null;
+        }
+        const mappedStudent =
+          (clean.student_id !== undefined && clean.student_id !== null
+            ? userIdMap.get(String(clean.student_id)) ?? Number(clean.student_id)
+            : null) ?? existingUsersByIdentifier.get(nisn)?.id ?? null;
+        clean.student_id = mappedStudent && existingUserIds.has(Number(mappedStudent)) ? Number(mappedStudent) : null;
+
+        const numId = parseNumericId(String(raw?.id ?? ''));
+        if (numId && existingSessionIds.has(numId)) {
+          const { error } = await sbUpdateSafe('exam_sessions', clean, 'id', numId);
+          if (error) summary.exam_sessions.skipped += 1;
+          else summary.exam_sessions.updated += 1;
+        } else {
+          const { data, error } = await sbInsertSafe('exam_sessions', clean, true);
+          if (error || !data?.id) {
+            summary.exam_sessions.skipped += 1;
+          } else {
+            summary.exam_sessions.inserted += 1;
+            existingSessionIds.add(Number(data.id));
+          }
+        }
+      }
+    }
+
+    // 5. Push Violation Logs
+    if (pushAll || requestedTable === 'violation_logs') {
+      const rows = Array.isArray(inputData.violationLogs) ? inputData.violationLogs.slice(0, MAX_ROWS_PER_TABLE) : [];
+      for (const raw of rows) {
+        const clean = pickAllowedFields('violation_logs', raw);
+        if (!clean || !String(clean.student_nisn || '').trim() || !String(clean.student_name || '').trim() || !String(clean.violation_type || '').trim()) {
+          summary.violation_logs.skipped += 1;
+          continue;
+        }
+        if (clean.exam_id !== undefined && clean.exam_id !== null) {
+          const remappedExam = examIdMap.get(String(clean.exam_id)) ?? Number(clean.exam_id);
+          clean.exam_id = existingExamIds.has(Number(remappedExam)) ? Number(remappedExam) : null;
+        }
+        const numId = parseNumericId(String(raw?.id ?? ''));
+        if (numId && existingViolationIds.has(numId)) {
+          const { error } = await sbUpdateSafe('violation_logs', clean, 'id', numId);
+          if (error) summary.violation_logs.skipped += 1;
+          else summary.violation_logs.updated += 1;
+        } else {
+          const { data, error } = await sbInsertSafe('violation_logs', clean, true);
+          if (error || !data?.id) {
+            summary.violation_logs.skipped += 1;
+          } else {
+            summary.violation_logs.inserted += 1;
+            existingViolationIds.add(Number(data.id));
+          }
+        }
+      }
+    }
+
+    const totalInserted = Object.values(summary).reduce((acc, s) => acc + s.inserted, 0);
+    const totalUpdated = Object.values(summary).reduce((acc, s) => acc + s.updated, 0);
+    const totalSkipped = Object.values(summary).reduce((acc, s) => acc + s.skipped, 0);
+
+    return res.json({
+      table: requestedTable,
+      pushedAt: new Date().toISOString(),
+      summary,
+      totalInserted,
+      totalUpdated,
+      totalSkipped,
+      totalSent: totalInserted + totalUpdated
+    });
+  } catch {
+    return res.status(500).json({ error: 'Gagal mengirim data ke Supabase.' });
+  }
+});
+
 app.post('/api/db/:table', requireAuth, async (req, res) => {
   if (!supabase) {
     return res.status(503).json({ error: 'Supabase not configured' });
@@ -510,6 +793,7 @@ app.post('/api/db/:table', requireAuth, async (req, res) => {
     if (role === 'siswa') {
       cleanPayload.student_nisn = req.authUser.identifier;
       cleanPayload.student_name = req.authUser.name;
+      cleanPayload.class_name = req.authUser.class_name || cleanPayload.class_name || '';
     }
   }
 
